@@ -24,6 +24,7 @@ const accept_order_dto_1 = require("../dto/order/accept-order.dto");
 const update_status_dto_1 = require("../dto/order/update-status.dto");
 const cancel_order_dto_1 = require("../dto/order/cancel-order.dto");
 const print_orderss_dto_1 = require("../dto/order/print-orderss.dto");
+const tracking_number_dto_1 = require("../dto/order/tracking-number.dto");
 let OrderController = class OrderController {
     constructor(orderService) {
         this.orderService = orderService;
@@ -48,6 +49,9 @@ let OrderController = class OrderController {
     }
     async print(getPrintOrdersDto) {
         return await this.orderService.getPrintOrders(getPrintOrdersDto);
+    }
+    async trackPackage(trackingNumberDto) {
+        return await this.orderService.trackPackage(trackingNumberDto);
     }
 };
 __decorate([
@@ -120,6 +124,16 @@ __decorate([
     __metadata("design:paramtypes", [print_orderss_dto_1.GetPrintOrdersDto]),
     __metadata("design:returntype", Promise)
 ], OrderController.prototype, "print", null);
+__decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Track fedex shippment' }),
+    (0, swagger_1.ApiResponse)({ status: 201, type: order_schema_1.Order }),
+    (0, common_1.Post)('/track'),
+    (0, common_1.HttpCode)(201),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [tracking_number_dto_1.trackingNumberDto]),
+    __metadata("design:returntype", Promise)
+], OrderController.prototype, "trackPackage", null);
 OrderController = __decorate([
     (0, swagger_1.ApiTags)('Order'),
     (0, common_1.Controller)('order'),

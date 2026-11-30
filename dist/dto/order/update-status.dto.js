@@ -30,6 +30,11 @@ __decorate([
     __metadata("design:type", String)
 ], updateOrderStatusDto.prototype, "user", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({ example: '880130877328', description: 'Fedex tracking number' }),
+    (0, class_validator_1.IsNotEmpty)(),
+    __metadata("design:type", String)
+], updateOrderStatusDto.prototype, "fedexNumber", void 0);
+__decorate([
     (0, swagger_1.ApiProperty)({ example: 'Remark', description: 'Remarks to PO status' }),
     __metadata("design:type", String)
 ], updateOrderStatusDto.prototype, "remark", void 0);

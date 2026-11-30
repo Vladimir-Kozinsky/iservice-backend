@@ -1,19 +1,32 @@
-import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
+import { HttpService } from '@nestjs/axios';
+import { HttpException, HttpStatus, Injectable, Logger } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
+import { firstValueFrom } from 'rxjs';
 import { AcceptOrderDto } from 'src/dto/order/accept-order.dto';
 import { ApproveOrderDto } from 'src/dto/order/approve-order.dto';
 import { CancelOrderDto } from 'src/dto/order/cancel-order.dto';
 import { CreateOrderDto } from 'src/dto/order/create-order.dto';
 import { GetOrdersDto } from 'src/dto/order/get-orders.dto';
 import { GetPrintOrdersDto } from 'src/dto/order/print-orderss.dto';
+import { trackingNumberDto } from 'src/dto/order/tracking-number.dto';
 import { updateOrderStatusDto } from 'src/dto/order/update-status.dto';
 import { Order } from 'src/schemas/order.schema';
 import { Request } from 'src/schemas/request.schema';
 
+
 @Injectable()
 export class OrderService {
+    private accessToken: string | null = null;
+    private tokenExpiresAt = 0;
+    private readonly logger = new Logger(OrderService.name);
+
+    private readonly baseUrl = process.env.FEDEX_BASE_URL || 'https://fedex.com';
+    private readonly clientId = process.env.FEDEX_CLIENT_ID!;
+    private readonly clientSecret = process.env.FEDEX_CLIENT_SECRET!;
+    HttpService: any;
     constructor(
+        private readonly httpService: HttpService,
         @InjectModel(Order.name)
         private readonly orderModel: Model<Order>,
         @InjectModel(Request.name)
@@ -169,7 +182,7 @@ export class OrderService {
     async updateOrderStatus(updateOrderStatusDto: updateOrderStatusDto) {
         const date = new Date();
         const order = await this.orderModel.findOneAndUpdate({ poNumber: updateOrderStatusDto.poNumber },
-            { status: updateOrderStatusDto.status }
+            { status: updateOrderStatusDto.status, fedexNumber: updateOrderStatusDto.fedexNumber }
         );
 
         if (!order) throw new HttpException('Order is not exists', HttpStatus.BAD_REQUEST);
@@ -213,7 +226,7 @@ export class OrderService {
         const orders = await this.orderModel.find(({
             status: getPrintOrdersDto.statusFilter,
         })
-        ).sort({ requestNumber: 1  });
+        ).sort({ requestNumber: 1 });
 
 
 
@@ -221,5 +234,95 @@ export class OrderService {
 
         return orders;
     }
+
+    onModuleInit() {
+        this.httpService.axiosRef.interceptors.request.use((config) => {
+            this.logger.debug(`FedEx Request: ${config.method?.toUpperCase()} ${config.url}`);
+            this.logger.debug(`Headers: ${JSON.stringify(config.headers)}`);
+            this.logger.debug(`Body: ${JSON.stringify(config.data)}`);
+            return config;
+        });
+    }
+
+    async getAccessToken() {
+
+        if (this.accessToken && Date.now() < this.tokenExpiresAt - 60_000) {
+            return this.accessToken;
+        }
+
+        const body = new URLSearchParams({
+            grant_type: 'client_credentials',
+            client_id: process.env.FEDEX_CLIENT_ID,
+            client_secret: process.env.FEDEX_CLIENT_SECRET,
+        });
+
+        try {
+            const { data } = await firstValueFrom(
+                this.httpService.post(`${process.env.FEDEX_BASE_URL}/oauth/token`, body.toString(), {
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                }),
+            );
+
+            this.accessToken = data.access_token;
+            // expires_in обычно 3600 секунд (1 час)
+            this.tokenExpiresAt = Date.now() + data.expires_in * 1000;
+
+            return this.accessToken!;
+        } catch (error) {
+            throw new HttpException('Ошибка авторизации в FedEx API', HttpStatus.BAD_GATEWAY);
+        }
+
+    }
+
+    async trackPackage(trackingNumberDto: trackingNumberDto) {
+        const token = await this.getAccessToken();
+
+        try {
+            const { data } = await firstValueFrom(
+                this.httpService.post(
+                    `${process.env.FEDEX_BASE_URL}/track/v1/trackingnumbers`,
+                    {
+                        "includeDetailedScans": true,
+                        "trackingInfo": [
+                            {
+                                "trackingNumberInfo": {
+                                    "trackingNumber": trackingNumberDto.trackingNumber
+                                }
+                            }
+                        ]
+                    },
+
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`,
+                            'Content-Type': 'application/json',
+                            'X-locale': 'en_US',
+                        },
+                    },
+                ),
+            );
+
+            const order = await this.orderModel.findOneAndUpdate(
+                { poNumber: trackingNumberDto.poNumber },
+                {
+                    shippmentData: data,
+                }
+            );
+            return order;
+        } catch (error) {
+            // Если токен внезапно сбросился на стороне FedEx (401), сбрасываем кэш
+            if (error.response?.status === 401) {
+                this.accessToken = null;
+            }
+
+            throw new HttpException('Ошибка при запросе к FedEx', HttpStatus.BAD_REQUEST);
+        }
+    }
+
+
+
+
 
 }

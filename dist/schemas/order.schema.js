@@ -12,6 +12,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.OrderSchema = exports.Order = void 0;
 const mongoose_1 = require("@nestjs/mongoose");
 const swagger_1 = require("@nestjs/swagger");
+const mongoose_2 = require("mongoose");
 let Order = class Order {
 };
 __decorate([
@@ -65,6 +66,11 @@ __decorate([
     __metadata("design:type", String)
 ], Order.prototype, "status", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({ example: '880130877328', description: 'Fedex tracking number' }),
+    (0, mongoose_1.Prop)({ required: false }),
+    __metadata("design:type", String)
+], Order.prototype, "fedexNumber", void 0);
+__decorate([
     (0, swagger_1.ApiProperty)({ example: 'Approved', description: 'PO status' }),
     (0, mongoose_1.Prop)({ required: false }),
     __metadata("design:type", Array)
@@ -94,6 +100,11 @@ __decorate([
     (0, mongoose_1.Prop)({ required: false }),
     __metadata("design:type", String)
 ], Order.prototype, "approvedDate", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ example: 'Shippment data object', description: 'Shippment data' }),
+    (0, mongoose_1.Prop)({ type: mongoose_2.Schema.Types.Mixed, required: false }),
+    __metadata("design:type", Object)
+], Order.prototype, "shippmentData", void 0);
 Order = __decorate([
     (0, mongoose_1.Schema)()
 ], Order);

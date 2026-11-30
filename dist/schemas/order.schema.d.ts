@@ -22,7 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
-import { HydratedDocument, Types } from 'mongoose';
+import { HydratedDocument, Types, Schema as MongooseSchema } from 'mongoose';
 export type OrderDocument = HydratedDocument<Order>;
 export declare class Order {
     _id: Types.ObjectId;
@@ -46,6 +46,7 @@ export declare class Order {
     supplier: string;
     shipAdress: string;
     status: string;
+    fedexNumber: string;
     statusHistory: [
         {
             date: string;
@@ -59,8 +60,9 @@ export declare class Order {
     createdBy: string;
     approvedBy: string;
     approvedDate: string;
+    shippmentData: Record<string, any>;
 }
-export declare const OrderSchema: import("mongoose").Schema<Order, import("mongoose").Model<Order, any, any, any, import("mongoose").Document<unknown, any, Order> & Omit<Order & Required<{
+export declare const OrderSchema: MongooseSchema<Order, import("mongoose").Model<Order, any, any, any, import("mongoose").Document<unknown, any, Order> & Omit<Order & Required<{
     _id: Types.ObjectId;
 }>, never>, any>, {}, {}, {}, {}, import("mongoose").DefaultSchemaOptions, Order, import("mongoose").Document<unknown, {}, import("mongoose").FlatRecord<Order>> & Omit<import("mongoose").FlatRecord<Order> & Required<{
     _id: Types.ObjectId;

@@ -1,4 +1,4 @@
-import { Body, Controller, HttpCode, Post } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Post, Req } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { OrderService } from './order.service';
 import { Order } from 'src/schemas/order.schema';
@@ -9,6 +9,7 @@ import { AcceptOrderDto } from 'src/dto/order/accept-order.dto';
 import { updateOrderStatusDto } from 'src/dto/order/update-status.dto';
 import { CancelOrderDto } from 'src/dto/order/cancel-order.dto';
 import { GetPrintOrdersDto } from 'src/dto/order/print-orderss.dto';
+import { trackingNumberDto } from 'src/dto/order/tracking-number.dto';
 
 @ApiTags('Order')
 @Controller('order')
@@ -69,5 +70,14 @@ export class OrderController {
     @HttpCode(201)
     async print(@Body() getPrintOrdersDto: GetPrintOrdersDto) {
         return await this.orderService.getPrintOrders(getPrintOrdersDto);
+    }
+
+
+    @ApiOperation({ summary: 'Track fedex shippment' })
+    @ApiResponse({ status: 201, type: Order })
+    @Post('/track')
+    @HttpCode(201)
+    async trackPackage(@Body() trackingNumberDto: trackingNumberDto) {
+        return await this.orderService.trackPackage(trackingNumberDto);
     }
 }

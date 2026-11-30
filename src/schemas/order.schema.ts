@@ -1,6 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { ApiProperty } from '@nestjs/swagger';
-import { HydratedDocument, Types } from 'mongoose';
+import { HydratedDocument, Types, Schema as MongooseSchema } from 'mongoose';
 
 export type OrderDocument = HydratedDocument<Order>;
 
@@ -59,12 +59,16 @@ export class Order {
     @Prop({ required: true })
     status: string;
 
+    @ApiProperty({ example: '880130877328', description: 'Fedex tracking number' })
+    @Prop({ required: false })
+    fedexNumber: string;
+
     @ApiProperty({ example: 'Approved', description: 'PO status' })
     @Prop({ required: false })
     statusHistory: [
         {
             date: string,
-            status: string, 
+            status: string,
             remark: string,
             user: string,
         }
@@ -89,6 +93,10 @@ export class Order {
     @ApiProperty({ example: '25.06.2029', description: 'Request approve date' })
     @Prop({ required: false })
     approvedDate: string;
+
+    @ApiProperty({ example: 'Shippment data object', description: 'Shippment data' })
+    @Prop({ type: MongooseSchema.Types.Mixed, required: false })
+    shippmentData: Record<string, any>;
 }
 
 

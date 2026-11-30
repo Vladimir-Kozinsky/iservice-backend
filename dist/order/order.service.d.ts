@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+import { HttpService } from '@nestjs/axios';
 import { Model } from 'mongoose';
 import { AcceptOrderDto } from 'src/dto/order/accept-order.dto';
 import { ApproveOrderDto } from 'src/dto/order/approve-order.dto';
@@ -29,13 +30,22 @@ import { CancelOrderDto } from 'src/dto/order/cancel-order.dto';
 import { CreateOrderDto } from 'src/dto/order/create-order.dto';
 import { GetOrdersDto } from 'src/dto/order/get-orders.dto';
 import { GetPrintOrdersDto } from 'src/dto/order/print-orderss.dto';
+import { trackingNumberDto } from 'src/dto/order/tracking-number.dto';
 import { updateOrderStatusDto } from 'src/dto/order/update-status.dto';
 import { Order } from 'src/schemas/order.schema';
 import { Request } from 'src/schemas/request.schema';
 export declare class OrderService {
+    private readonly httpService;
     private readonly orderModel;
     private readonly requestModel;
-    constructor(orderModel: Model<Order>, requestModel: Model<Request>);
+    private accessToken;
+    private tokenExpiresAt;
+    private readonly logger;
+    private readonly baseUrl;
+    private readonly clientId;
+    private readonly clientSecret;
+    HttpService: any;
+    constructor(httpService: HttpService, orderModel: Model<Order>, requestModel: Model<Request>);
     createOrder(createOrderDto: CreateOrderDto): Promise<import("mongoose").Document<unknown, {}, Order> & Omit<Order & Required<{
         _id: import("mongoose").Types.ObjectId;
     }>, never>>;
@@ -61,4 +71,9 @@ export declare class OrderService {
     getPrintOrders(getPrintOrdersDto: GetPrintOrdersDto): Promise<(import("mongoose").Document<unknown, {}, Order> & Omit<Order & Required<{
         _id: import("mongoose").Types.ObjectId;
     }>, never>)[]>;
+    onModuleInit(): void;
+    getAccessToken(): Promise<string>;
+    trackPackage(trackingNumberDto: trackingNumberDto): Promise<import("mongoose").Document<unknown, {}, Order> & Omit<Order & Required<{
+        _id: import("mongoose").Types.ObjectId;
+    }>, never>>;
 }

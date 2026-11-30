@@ -13,11 +13,13 @@ const order_service_1 = require("./order.service");
 const mongoose_1 = require("@nestjs/mongoose");
 const order_schema_1 = require("../schemas/order.schema");
 const request_schema_1 = require("../schemas/request.schema");
+const axios_1 = require("@nestjs/axios");
 let OrderModule = class OrderModule {
 };
 OrderModule = __decorate([
     (0, common_1.Module)({
         imports: [
+            axios_1.HttpModule,
             mongoose_1.MongooseModule.forFeature([{
                     name: order_schema_1.Order.name,
                     schema: order_schema_1.OrderSchema

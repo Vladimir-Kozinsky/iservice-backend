@@ -4,19 +4,22 @@ import { OrderService } from './order.service';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Order, OrderSchema } from 'src/schemas/order.schema';
 import { Request, RequestSchema } from 'src/schemas/request.schema';
+import { HttpModule } from '@nestjs/axios';
 
 @Module({
-   imports: [
-          MongooseModule.forFeature([{
-            name: Order.name,
-            schema: OrderSchema
-          }]),
-          MongooseModule.forFeature([{
-            name: Request.name,
-            schema: RequestSchema
-          }]),
-        ],
+  imports: [
+    HttpModule,
+    MongooseModule.forFeature([{
+      name: Order.name,
+      schema: OrderSchema
+    }]),
+    MongooseModule.forFeature([{
+      name: Request.name,
+      schema: RequestSchema
+    }]),
+
+  ],
   controllers: [OrderController],
   providers: [OrderService]
 })
-export class OrderModule {}
+export class OrderModule { }
