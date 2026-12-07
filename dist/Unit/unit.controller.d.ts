@@ -30,6 +30,7 @@ import { GetUnitsDto } from 'src/dto/unit/get-units.dto';
 import { ChangeUnitDto } from 'src/dto/unit/change-unit.dto';
 import { UseUnitDto } from 'src/dto/unit/use-unit.dto';
 import { GetPrintUnitsDto } from 'src/dto/unit/print-units.dto';
+import { SplitUnitDto } from 'src/dto/unit/split-unit.dto';
 export declare class UnitController {
     private readonly unitService;
     constructor(unitService: UnitService);
@@ -42,6 +43,14 @@ export declare class UnitController {
     edit(editUnitDto: ChangeUnitDto): Promise<import("mongoose").Document<unknown, {}, Unit> & Omit<Unit & Required<{
         _id: import("mongoose").Types.ObjectId;
     }>, never>>;
+    split(splitUnitDto: SplitUnitDto): Promise<{
+        updatedUnit: import("mongoose").Document<unknown, {}, Unit> & Omit<Unit & Required<{
+            _id: import("mongoose").Types.ObjectId;
+        }>, never>;
+        newUnit: import("mongoose").Document<unknown, {}, Unit> & Omit<Unit & Required<{
+            _id: import("mongoose").Types.ObjectId;
+        }>, never>;
+    }>;
     delete(deleteUnitDto: {
         id: string;
     }): Promise<import("mongoose").Document<unknown, {}, Unit> & Omit<Unit & Required<{

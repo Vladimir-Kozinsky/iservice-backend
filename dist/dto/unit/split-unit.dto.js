@@ -20,6 +20,11 @@ __decorate([
     __metadata("design:type", mongoose_1.Types.ObjectId)
 ], SplitUnitDto.prototype, "_id", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({ example: '25.06.2029', description: 'Usage date' }),
+    (0, class_validator_1.IsNotEmpty)(),
+    __metadata("design:type", String)
+], SplitUnitDto.prototype, "date", void 0);
+__decorate([
     (0, swagger_1.ApiProperty)({ example: '10', description: 'Parts quantity' }),
     (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", Number)
@@ -27,22 +32,24 @@ __decorate([
 __decorate([
     (0, swagger_1.ApiProperty)({ example: 'EA7689', description: 'Work order Number' }),
     (0, class_validator_1.IsNotEmpty)(),
-    __metadata("design:type", String)
+    __metadata("design:type", Number)
 ], SplitUnitDto.prototype, "splitQuantity", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ example: '25.06.2029', description: 'Usage date' }),
-    (0, class_validator_1.IsNotEmpty)(),
-    __metadata("design:type", String)
-], SplitUnitDto.prototype, "date", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ example: 'EX-37017', description: 'Aircraft' }),
-    (0, class_validator_1.IsNotEmpty)(),
-    __metadata("design:type", String)
-], SplitUnitDto.prototype, "location", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ example: 'EX-37017', description: 'Aircraft' }),
     (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", String)
 ], SplitUnitDto.prototype, "splitLocation", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ example: '1', description: 'Rack location' }),
+    __metadata("design:type", String)
+], SplitUnitDto.prototype, "rack", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ example: '2', description: 'Shelf location' }),
+    __metadata("design:type", String)
+], SplitUnitDto.prototype, "shelf", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ example: 'Remarks', description: 'Remarks' }),
+    __metadata("design:type", String)
+], SplitUnitDto.prototype, "remarks", void 0);
 exports.SplitUnitDto = SplitUnitDto;
 //# sourceMappingURL=split-unit.dto.js.map

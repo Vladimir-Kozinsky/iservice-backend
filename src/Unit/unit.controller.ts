@@ -7,6 +7,7 @@ import { GetUnitsDto } from 'src/dto/unit/get-units.dto';
 import { ChangeUnitDto } from 'src/dto/unit/change-unit.dto';
 import { UseUnitDto } from 'src/dto/unit/use-unit.dto';
 import { GetPrintUnitsDto } from 'src/dto/unit/print-units.dto';
+import { SplitUnitDto } from 'src/dto/unit/split-unit.dto';
 
 @ApiTags('Unit')
 @Controller('unit')
@@ -35,6 +36,14 @@ export class UnitController {
     @HttpCode(201)
     async edit(@Body() editUnitDto: ChangeUnitDto) {
         return await this.unitService.editUnit(editUnitDto)
+    }
+
+    @ApiOperation({ summary: 'Split unit' })
+    @ApiResponse({ status: 201, type: Unit })
+    @Post('/split')
+    @HttpCode(201)
+    async split(@Body() splitUnitDto: SplitUnitDto) {
+        return await this.unitService.splitUnit(splitUnitDto)
     }
 
     @ApiOperation({ summary: 'Delete unit' })

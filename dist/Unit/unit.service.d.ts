@@ -27,6 +27,7 @@ import { ChangeUnitDto } from 'src/dto/unit/change-unit.dto';
 import { CreateUnitDto } from 'src/dto/unit/create-unit.dto';
 import { GetUnitsDto } from 'src/dto/unit/get-units.dto';
 import { GetPrintUnitsDto } from 'src/dto/unit/print-units.dto';
+import { SplitUnitDto } from 'src/dto/unit/split-unit.dto';
 import { UseUnitDto } from 'src/dto/unit/use-unit.dto';
 import { Unit } from 'src/schemas/unit.schema';
 export declare class UnitService {
@@ -59,7 +60,12 @@ export declare class UnitService {
     useUnit(useUnitDto: UseUnitDto): Promise<import("mongoose").Document<unknown, {}, Unit> & Omit<Unit & Required<{
         _id: import("mongoose").Types.ObjectId;
     }>, never>>;
-    splitUnit(useUnitDto: UseUnitDto): Promise<import("mongoose").Document<unknown, {}, Unit> & Omit<Unit & Required<{
-        _id: import("mongoose").Types.ObjectId;
-    }>, never>>;
+    splitUnit(splitUnitDto: SplitUnitDto): Promise<{
+        updatedUnit: import("mongoose").Document<unknown, {}, Unit> & Omit<Unit & Required<{
+            _id: import("mongoose").Types.ObjectId;
+        }>, never>;
+        newUnit: import("mongoose").Document<unknown, {}, Unit> & Omit<Unit & Required<{
+            _id: import("mongoose").Types.ObjectId;
+        }>, never>;
+    }>;
 }

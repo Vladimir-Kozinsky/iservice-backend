@@ -38,7 +38,6 @@ let UnitService = class UnitService {
     }
     async deleteUnit(deleteUnitDto) {
         const unit = await this.unitModel.findOneAndDelete({ _id: deleteUnitDto.id });
-        console.log(unit);
         if (!unit)
             throw new common_1.HttpException('Unit with this id is not exists', common_1.HttpStatus.BAD_REQUEST);
         return unit;
@@ -63,6 +62,9 @@ let UnitService = class UnitService {
             if (locationFilter.length) {
                 filter.location = locationFilter;
             }
+        }
+        else {
+            filter.location = [];
         }
         if (!getUnitsDto.searchText) {
             const unitsNumber = await this.unitModel.find(filter).count();
@@ -135,29 +137,44 @@ let UnitService = class UnitService {
         const updatedUnit = await this.unitModel.findOne({ _id: useUnitDto._id });
         if (!updatedUnit)
             throw new common_1.HttpException('Unit with this id is not exists', common_1.HttpStatus.BAD_REQUEST);
-        await console.log(updatedUnit);
         return updatedUnit;
     }
-    async splitUnit(useUnitDto) {
-        const currentUnit = await this.unitModel.findOne({ _id: useUnitDto._id });
+    async splitUnit(splitUnitDto) {
+        const currentUnit = await this.unitModel.findOne({ _id: splitUnitDto._id });
         if (!currentUnit)
             throw new common_1.HttpException('Unit with this id is not exists', common_1.HttpStatus.BAD_REQUEST);
-        const unit = await this.unitModel.findOneAndUpdate({ _id: useUnitDto._id }, { quantity: currentUnit.quantity - useUnitDto.quantity });
+        const unit = await this.unitModel.findOneAndUpdate({ _id: splitUnitDto._id }, { quantity: currentUnit.quantity - splitUnitDto.splitQuantity });
         if (!unit)
             throw new common_1.HttpException('Unit with this id is not exists', common_1.HttpStatus.BAD_REQUEST);
         unit.usage.push({
-            date: useUnitDto.date,
-            aircraft: useUnitDto.aircraft,
-            wo: useUnitDto.wo,
-            quantity: useUnitDto.quantity,
-            remark: useUnitDto.remark
+            date: splitUnitDto.date,
+            aircraft: splitUnitDto.splitLocation,
+            wo: 'NA',
+            quantity: splitUnitDto.quantity,
+            remark: 'Split'
         });
         unit.save();
-        const updatedUnit = await this.unitModel.findOne({ _id: useUnitDto._id });
+        const updatedUnit = await this.unitModel.findOne({ _id: splitUnitDto._id });
         if (!updatedUnit)
             throw new common_1.HttpException('Unit with this id is not exists', common_1.HttpStatus.BAD_REQUEST);
-        await console.log(updatedUnit);
-        return updatedUnit;
+        const newUnit = await this.unitModel.create({
+            ata: updatedUnit.ata,
+            pn: updatedUnit.pn,
+            sn: updatedUnit.sn,
+            type: updatedUnit.type,
+            desc: updatedUnit.desc,
+            grn: updatedUnit.grn,
+            quantity: splitUnitDto.splitQuantity,
+            eapack: updatedUnit.eapack,
+            location: splitUnitDto.splitLocation,
+            rack: splitUnitDto.rack,
+            shelf: splitUnitDto.shelf,
+            condition: updatedUnit.condition,
+            lifelimit: updatedUnit.lifelimit,
+            shelflife: updatedUnit.shelflife,
+            remarks: splitUnitDto.remarks
+        });
+        return { updatedUnit: updatedUnit, newUnit: newUnit };
     }
 };
 UnitService = __decorate([

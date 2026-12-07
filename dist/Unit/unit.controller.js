@@ -22,6 +22,7 @@ const get_units_dto_1 = require("../dto/unit/get-units.dto");
 const change_unit_dto_1 = require("../dto/unit/change-unit.dto");
 const use_unit_dto_1 = require("../dto/unit/use-unit.dto");
 const print_units_dto_1 = require("../dto/unit/print-units.dto");
+const split_unit_dto_1 = require("../dto/unit/split-unit.dto");
 let UnitController = class UnitController {
     constructor(unitService) {
         this.unitService = unitService;
@@ -34,6 +35,9 @@ let UnitController = class UnitController {
     }
     async edit(editUnitDto) {
         return await this.unitService.editUnit(editUnitDto);
+    }
+    async split(splitUnitDto) {
+        return await this.unitService.splitUnit(splitUnitDto);
     }
     async delete(deleteUnitDto) {
         return await this.unitService.deleteUnit(deleteUnitDto);
@@ -77,6 +81,16 @@ __decorate([
     __metadata("design:paramtypes", [change_unit_dto_1.ChangeUnitDto]),
     __metadata("design:returntype", Promise)
 ], UnitController.prototype, "edit", null);
+__decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Split unit' }),
+    (0, swagger_1.ApiResponse)({ status: 201, type: unit_schema_1.Unit }),
+    (0, common_1.Post)('/split'),
+    (0, common_1.HttpCode)(201),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [split_unit_dto_1.SplitUnitDto]),
+    __metadata("design:returntype", Promise)
+], UnitController.prototype, "split", null);
 __decorate([
     (0, swagger_1.ApiOperation)({ summary: 'Delete unit' }),
     (0, swagger_1.ApiResponse)({ status: 201, type: unit_schema_1.Unit }),

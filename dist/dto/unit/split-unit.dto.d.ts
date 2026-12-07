@@ -1,9 +1,11 @@
 import { Types } from "mongoose";
 export declare class SplitUnitDto {
     readonly _id: Types.ObjectId;
-    readonly quantity: number;
-    readonly splitQuantity: string;
     readonly date: string;
-    readonly location: string;
+    readonly quantity: number;
+    readonly splitQuantity: number;
     readonly splitLocation: string;
+    readonly rack: string;
+    readonly shelf: string;
+    readonly remarks: string;
 }
