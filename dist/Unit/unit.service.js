@@ -44,13 +44,33 @@ let UnitService = class UnitService {
         return unit;
     }
     async getUnits(getUnitsDto) {
+        const filter = {};
+        const conditionFilter = [];
+        const locationFilter = [];
+        if (getUnitsDto.locationFilter.length) {
+            for (let index = 0; index < getUnitsDto.locationFilter.length; index++) {
+                const element = getUnitsDto.locationFilter[index];
+                if (element === "Unserviceable") {
+                    conditionFilter.push(element);
+                }
+                else {
+                    locationFilter.push(element);
+                }
+            }
+            if (conditionFilter.length) {
+                filter.condition = conditionFilter;
+            }
+            if (locationFilter.length) {
+                filter.location = locationFilter;
+            }
+        }
         if (!getUnitsDto.searchText) {
-            const unitsNumber = await this.unitModel.find({ location: getUnitsDto.locationFilter }).count();
+            const unitsNumber = await this.unitModel.find(filter).count();
             if (!unitsNumber)
                 throw new common_1.HttpException('Units not found', common_1.HttpStatus.BAD_REQUEST);
             const numberUnitsToScip = getUnitsDto.page === 1 ? 0 : (getUnitsDto.page - 1) * getUnitsDto.unitsAtPage;
             const units = await this.unitModel
-                .find({ location: getUnitsDto.locationFilter })
+                .find(filter)
                 .skip(numberUnitsToScip)
                 .limit(getUnitsDto.unitsAtPage);
             if (!units.length)

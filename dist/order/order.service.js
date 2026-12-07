@@ -180,15 +180,6 @@ let OrderService = OrderService_1 = class OrderService {
             throw new common_1.HttpException('Orders not found', common_1.HttpStatus.BAD_REQUEST);
         return orders;
     }
-    onModuleInit() {
-        this.httpService.axiosRef.interceptors.request.use((config) => {
-            var _a;
-            this.logger.debug(`FedEx Request: ${(_a = config.method) === null || _a === void 0 ? void 0 : _a.toUpperCase()} ${config.url}`);
-            this.logger.debug(`Headers: ${JSON.stringify(config.headers)}`);
-            this.logger.debug(`Body: ${JSON.stringify(config.data)}`);
-            return config;
-        });
-    }
     async getAccessToken() {
         if (this.accessToken && Date.now() < this.tokenExpiresAt - 60000) {
             return this.accessToken;
