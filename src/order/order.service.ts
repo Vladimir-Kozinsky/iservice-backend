@@ -186,6 +186,7 @@ export class OrderService {
         );
 
         if (!order) throw new HttpException('Order is not exists', HttpStatus.BAD_REQUEST);
+
         await order.statusHistory.push({
             date: date.toISOString().split('T')[0],
             status: updateOrderStatusDto.status,
@@ -235,14 +236,14 @@ export class OrderService {
         return orders;
     }
 
-    onModuleInit() {
-        this.httpService.axiosRef.interceptors.request.use((config) => {
-            this.logger.debug(`FedEx Request: ${config.method?.toUpperCase()} ${config.url}`);
-            this.logger.debug(`Headers: ${JSON.stringify(config.headers)}`);
-            this.logger.debug(`Body: ${JSON.stringify(config.data)}`);
-            return config;
-        });
-    }
+    // onModuleInit() {
+    //     this.httpService.axiosRef.interceptors.request.use((config) => {
+    //         this.logger.debug(`FedEx Request: ${config.method?.toUpperCase()} ${config.url}`);
+    //         this.logger.debug(`Headers: ${JSON.stringify(config.headers)}`);
+    //         this.logger.debug(`Body: ${JSON.stringify(config.data)}`);
+    //         return config;
+    //     });
+    // }
 
     async getAccessToken() {
 

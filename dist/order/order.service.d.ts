@@ -71,7 +71,6 @@ export declare class OrderService {
     getPrintOrders(getPrintOrdersDto: GetPrintOrdersDto): Promise<(import("mongoose").Document<unknown, {}, Order> & Omit<Order & Required<{
         _id: import("mongoose").Types.ObjectId;
     }>, never>)[]>;
-    onModuleInit(): void;
     getAccessToken(): Promise<string>;
     trackPackage(trackingNumberDto: trackingNumberDto): Promise<import("mongoose").Document<unknown, {}, Order> & Omit<Order & Required<{
         _id: import("mongoose").Types.ObjectId;

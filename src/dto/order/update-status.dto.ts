@@ -16,7 +16,6 @@ export class updateOrderStatusDto {
     readonly user: string;
     
     @ApiProperty({ example: '880130877328', description: 'Fedex tracking number' })
-    @IsNotEmpty()
     readonly fedexNumber: string;
 
     @ApiProperty({ example: 'Remark', description: 'Remarks to PO status' })
