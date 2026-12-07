@@ -78,4 +78,5 @@ export class AuthController {
     async getUsers() {
         return await this.authService.getUsers()
     }
+
 }
