@@ -13,12 +13,15 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.UnitService = void 0;
+const axios_1 = require("@nestjs/axios");
 const common_1 = require("@nestjs/common");
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
+const rxjs_1 = require("rxjs");
 const unit_schema_1 = require("../schemas/unit.schema");
 let UnitService = class UnitService {
-    constructor(unitModel) {
+    constructor(httpService, unitModel) {
+        this.httpService = httpService;
         this.unitModel = unitModel;
     }
     async createUnit(createUnitDto) {
@@ -98,8 +101,15 @@ let UnitService = class UnitService {
             units: units
         };
     }
-    async test() {
-        return await this.unitModel.find();
+    async track() {
+        try {
+            const { data } = await (0, rxjs_1.firstValueFrom)(this.httpService.get(`https://airlabs.co/api/v9/flights?api_key=c5b1110c-18d5-4f10-a3fc-6d4b41d8a706&reg_number=7Q-ASC`));
+            console.log(data);
+            return data.response;
+        }
+        catch (error) {
+            throw new common_1.HttpException('Ошибка получения данных airlabs', common_1.HttpStatus.BAD_GATEWAY);
+        }
     }
     async getPrintUnits(getPrintUnitsDto) {
         if (!getPrintUnitsDto.searchText) {
@@ -179,8 +189,9 @@ let UnitService = class UnitService {
 };
 UnitService = __decorate([
     (0, common_1.Injectable)(),
-    __param(0, (0, mongoose_1.InjectModel)(unit_schema_1.Unit.name)),
-    __metadata("design:paramtypes", [mongoose_2.Model])
+    __param(1, (0, mongoose_1.InjectModel)(unit_schema_1.Unit.name)),
+    __metadata("design:paramtypes", [axios_1.HttpService,
+        mongoose_2.Model])
 ], UnitService);
 exports.UnitService = UnitService;
 //# sourceMappingURL=unit.service.js.map

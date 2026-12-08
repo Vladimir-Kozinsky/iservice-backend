@@ -37,9 +37,6 @@ export declare class UnitController {
     create(createUnitDto: CreateUnitDto): Promise<import("mongoose").Document<unknown, {}, Unit> & Omit<Unit & Required<{
         _id: import("mongoose").Types.ObjectId;
     }>, never>>;
-    test(): Promise<(import("mongoose").Document<unknown, {}, Unit> & Omit<Unit & Required<{
-        _id: import("mongoose").Types.ObjectId;
-    }>, never>)[]>;
     edit(editUnitDto: ChangeUnitDto): Promise<import("mongoose").Document<unknown, {}, Unit> & Omit<Unit & Required<{
         _id: import("mongoose").Types.ObjectId;
     }>, never>>;
@@ -69,4 +66,5 @@ export declare class UnitController {
     use(useUnitDto: UseUnitDto): Promise<import("mongoose").Document<unknown, {}, Unit> & Omit<Unit & Required<{
         _id: import("mongoose").Types.ObjectId;
     }>, never>>;
+    track(): Promise<any>;
 }

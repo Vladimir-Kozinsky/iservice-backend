@@ -30,9 +30,6 @@ let UnitController = class UnitController {
     async create(createUnitDto) {
         return await this.unitService.createUnit(createUnitDto);
     }
-    async test() {
-        return await this.unitService.test();
-    }
     async edit(editUnitDto) {
         return await this.unitService.editUnit(editUnitDto);
     }
@@ -51,6 +48,9 @@ let UnitController = class UnitController {
     async use(useUnitDto) {
         return await this.unitService.useUnit(useUnitDto);
     }
+    async track() {
+        return await this.unitService.track();
+    }
 };
 __decorate([
     (0, swagger_1.ApiOperation)({ summary: 'Add unit' }),
@@ -62,15 +62,6 @@ __decorate([
     __metadata("design:paramtypes", [create_unit_dto_1.CreateUnitDto]),
     __metadata("design:returntype", Promise)
 ], UnitController.prototype, "create", null);
-__decorate([
-    (0, swagger_1.ApiOperation)({ summary: 'Add unit' }),
-    (0, swagger_1.ApiResponse)({ status: 201, type: unit_schema_1.Unit }),
-    (0, common_1.Get)('/test'),
-    (0, common_1.HttpCode)(201),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", []),
-    __metadata("design:returntype", Promise)
-], UnitController.prototype, "test", null);
 __decorate([
     (0, swagger_1.ApiOperation)({ summary: 'Edit unit' }),
     (0, swagger_1.ApiResponse)({ status: 201, type: unit_schema_1.Unit }),
@@ -131,6 +122,15 @@ __decorate([
     __metadata("design:paramtypes", [use_unit_dto_1.UseUnitDto]),
     __metadata("design:returntype", Promise)
 ], UnitController.prototype, "use", null);
+__decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Track aircraft' }),
+    (0, swagger_1.ApiResponse)({ status: 201 }),
+    (0, common_1.Get)('/track'),
+    (0, common_1.HttpCode)(201),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", Promise)
+], UnitController.prototype, "track", null);
 UnitController = __decorate([
     (0, swagger_1.ApiTags)('Unit'),
     (0, common_1.Controller)('unit'),

@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+import { HttpService } from '@nestjs/axios';
 import { Model } from 'mongoose';
 import { ChangeUnitDto } from 'src/dto/unit/change-unit.dto';
 import { CreateUnitDto } from 'src/dto/unit/create-unit.dto';
@@ -31,8 +32,9 @@ import { SplitUnitDto } from 'src/dto/unit/split-unit.dto';
 import { UseUnitDto } from 'src/dto/unit/use-unit.dto';
 import { Unit } from 'src/schemas/unit.schema';
 export declare class UnitService {
+    private readonly httpService;
     private readonly unitModel;
-    constructor(unitModel: Model<Unit>);
+    constructor(httpService: HttpService, unitModel: Model<Unit>);
     createUnit(createUnitDto: CreateUnitDto): Promise<import("mongoose").Document<unknown, {}, Unit> & Omit<Unit & Required<{
         _id: import("mongoose").Types.ObjectId;
     }>, never>>;
@@ -51,9 +53,7 @@ export declare class UnitService {
             _id: import("mongoose").Types.ObjectId;
         }>, never>)[];
     }>;
-    test(): Promise<(import("mongoose").Document<unknown, {}, Unit> & Omit<Unit & Required<{
-        _id: import("mongoose").Types.ObjectId;
-    }>, never>)[]>;
+    track(): Promise<any>;
     getPrintUnits(getPrintUnitsDto: GetPrintUnitsDto): Promise<(import("mongoose").Document<unknown, {}, Unit> & Omit<Unit & Required<{
         _id: import("mongoose").Types.ObjectId;
     }>, never>)[]>;

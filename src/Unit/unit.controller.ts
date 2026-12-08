@@ -22,13 +22,13 @@ export class UnitController {
         return await this.unitService.createUnit(createUnitDto)
     }
 
-    @ApiOperation({ summary: 'Add unit' })
-    @ApiResponse({ status: 201, type: Unit })
-    @Get('/test')
-    @HttpCode(201)
-    async test() {
-        return await this.unitService.test();
-    }
+    // @ApiOperation({ summary: 'Add unit' })
+    // @ApiResponse({ status: 201, type: Unit })
+    // @Get('/test')
+    // @HttpCode(201)
+    // async test() {
+    //     return await this.unitService.test();
+    // }
 
     @ApiOperation({ summary: 'Edit unit' })
     @ApiResponse({ status: 201, type: Unit })
@@ -77,4 +77,13 @@ export class UnitController {
     async use(@Body() useUnitDto: UseUnitDto) {
         return await this.unitService.useUnit(useUnitDto)
     }
+
+    @ApiOperation({ summary: 'Track aircraft' })
+    @ApiResponse({ status: 201 })
+    @Get('/track')
+    @HttpCode(201)
+    async track() {
+        return await this.unitService.track();
+    }
+
 }

@@ -1,6 +1,8 @@
+import { HttpService } from '@nestjs/axios';
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { FilterQuery, Model } from 'mongoose';
+import { firstValueFrom } from 'rxjs';
 import { ChangeUnitDto } from 'src/dto/unit/change-unit.dto';
 import { CreateUnitDto } from 'src/dto/unit/create-unit.dto';
 import { GetUnitsDto } from 'src/dto/unit/get-units.dto';
@@ -12,6 +14,7 @@ import { Unit } from 'src/schemas/unit.schema';
 @Injectable()
 export class UnitService {
     constructor(
+        private readonly httpService: HttpService,
         @InjectModel(Unit.name)
         private readonly unitModel: Model<Unit>,
 
@@ -140,8 +143,18 @@ export class UnitService {
     }
 
 
-    async test() {
-        return await this.unitModel.find();
+    async track() {
+        try {
+            const { data } = await firstValueFrom(
+                this.httpService.get(`https://airlabs.co/api/v9/flights?api_key=c5b1110c-18d5-4f10-a3fc-6d4b41d8a706&reg_number=7Q-ASC`));
+            console.log(data)
+            return data.response;
+        } catch (error) {
+            throw new HttpException('Ошибка получения данных airlabs', HttpStatus.BAD_GATEWAY);
+        }
+
+
+
     }
 
 

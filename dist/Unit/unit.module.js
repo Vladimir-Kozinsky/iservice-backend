@@ -12,11 +12,13 @@ const unit_service_1 = require("./unit.service");
 const unit_controller_1 = require("./unit.controller");
 const mongoose_1 = require("@nestjs/mongoose");
 const unit_schema_1 = require("../schemas/unit.schema");
+const axios_1 = require("@nestjs/axios");
 let UnitModule = class UnitModule {
 };
 UnitModule = __decorate([
     (0, common_1.Module)({
         imports: [
+            axios_1.HttpModule,
             mongoose_1.MongooseModule.forFeature([{
                     name: unit_schema_1.Unit.name,
                     schema: unit_schema_1.UnitSchema
