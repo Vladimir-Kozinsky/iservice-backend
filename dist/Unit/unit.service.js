@@ -103,9 +103,17 @@ let UnitService = class UnitService {
     }
     async track() {
         try {
-            const { data } = await (0, rxjs_1.firstValueFrom)(this.httpService.get(`https://airlabs.co/api/v9/flights?api_key=c5b1110c-18d5-4f10-a3fc-6d4b41d8a706&reg_number=7Q-ASC`));
-            console.log(data);
-            return data.response;
+            const { data } = await (0, rxjs_1.firstValueFrom)(this.httpService.get(`${process.env.RADAR24__URL}/api/live/flight-positions/full`, {
+                params: {
+                    registrations: '7Q-ASC'
+                },
+                headers: {
+                    Authorization: `Bearer ${process.env.RADAR24__TOKEN}`,
+                    'Accept': 'application/json',
+                    'Accept-Version': 'v1'
+                }
+            }));
+            return data.data;
         }
         catch (error) {
             throw new common_1.HttpException('Ошибка получения данных airlabs', common_1.HttpStatus.BAD_GATEWAY);
