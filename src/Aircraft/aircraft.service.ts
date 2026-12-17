@@ -293,10 +293,27 @@ export class AircraftService {
     }
 
     async getEcmData(getEcmDataDto: GetEcmDataDto) {
-        const engine1 = await this.engineModel.findOne({ _id: getEcmDataDto.engines[0] });
-        if (!engine1) throw new HttpException('Engine 1 not found', HttpStatus.BAD_REQUEST);
-        const engine2 = await this.engineModel.findOne({ _id: getEcmDataDto.engines[1] });
-        if (!engine2) throw new HttpException('Engine 2 not found', HttpStatus.BAD_REQUEST);
+        const eng1 = await this.engineModel.findOne({ _id: getEcmDataDto.engines[0] });
+        if (!eng1) throw new HttpException('Engine 1 not found', HttpStatus.BAD_REQUEST);
+        const eng2 = await this.engineModel.findOne({ _id: getEcmDataDto.engines[1] });
+        if (!eng2) throw new HttpException('Engine 2 not found', HttpStatus.BAD_REQUEST);
+
+        let engine1 = eng1;
+        let engine2 = eng2;
+
+        if (eng1.position === 1) {
+            engine1 = eng1;
+        } else {
+            engine2 = eng1;
+        }
+
+        if (eng2.position === 2) {
+            engine2 = eng2;
+        } else {
+            engine1 = eng2;
+        }
+
+
 
         const ecm1 = engine1.ecm
         if (!ecm1.length) throw new HttpException('ECM Data ENG1 not found', HttpStatus.BAD_REQUEST);
@@ -306,18 +323,19 @@ export class AircraftService {
         if (!getEcmDataDto.from || !getEcmDataDto.to) {
 
             const filteredEcm1 = ecm1.filter((leg: Ecm) => {
-                const from = new Date(getEcmDataDto.from);
+                const from = new Date();
                 from.setDate(from.getDate() - getEcmDataDto.range);
                 const to = new Date();
                 const legDate = new Date(leg.DATE)
 
                 console.log(from, to)
+
                 return (legDate > from || legDate.getTime() === from.getTime())
                     && (legDate < to || legDate.getTime() === to.getTime())
             })
 
             const filteredEcm2 = ecm2.filter((leg: Ecm) => {
-                const from = new Date(getEcmDataDto.from);
+                const from = new Date();
                 from.setDate(from.getDate() - getEcmDataDto.range);
                 const to = new Date();
                 const legDate = new Date(leg.DATE)
@@ -354,14 +372,10 @@ export class AircraftService {
         const sortedEcm2 = this.sortLegs(filteredEcm2);
 
 
-
-
-
         return {
             eng1: sortedEcm1,
             eng2: sortedEcm2
         }
-
 
     }
 

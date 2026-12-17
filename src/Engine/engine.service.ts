@@ -33,6 +33,7 @@ export class EngineService {
     async getEngine(getEngineDto: { id: Types.ObjectId }) {
         const engine = await this.engineModel.findById(getEngineDto.id);
         if (!engine) throw new HttpException('Engine not found', HttpStatus.BAD_REQUEST);
+        engine.ecm = []
         return engine;
     }
 

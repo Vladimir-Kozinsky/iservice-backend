@@ -41,6 +41,7 @@ let EngineService = class EngineService {
         const engine = await this.engineModel.findById(getEngineDto.id);
         if (!engine)
             throw new common_1.HttpException('Engine not found', common_1.HttpStatus.BAD_REQUEST);
+        engine.ecm = [];
         return engine;
     }
     async getEngineByMsn(getEngineByMsnDto) {

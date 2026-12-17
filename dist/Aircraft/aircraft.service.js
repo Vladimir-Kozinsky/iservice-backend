@@ -131,12 +131,26 @@ let AircraftService = class AircraftService {
         return { message: 'ECM Data added' };
     }
     async getEcmData(getEcmDataDto) {
-        const engine1 = await this.engineModel.findOne({ _id: getEcmDataDto.engines[0] });
-        if (!engine1)
+        const eng1 = await this.engineModel.findOne({ _id: getEcmDataDto.engines[0] });
+        if (!eng1)
             throw new common_1.HttpException('Engine 1 not found', common_1.HttpStatus.BAD_REQUEST);
-        const engine2 = await this.engineModel.findOne({ _id: getEcmDataDto.engines[1] });
-        if (!engine2)
+        const eng2 = await this.engineModel.findOne({ _id: getEcmDataDto.engines[1] });
+        if (!eng2)
             throw new common_1.HttpException('Engine 2 not found', common_1.HttpStatus.BAD_REQUEST);
+        let engine1 = eng1;
+        let engine2 = eng2;
+        if (eng1.position === 1) {
+            engine1 = eng1;
+        }
+        else {
+            engine2 = eng1;
+        }
+        if (eng2.position === 2) {
+            engine2 = eng2;
+        }
+        else {
+            engine1 = eng2;
+        }
         const ecm1 = engine1.ecm;
         if (!ecm1.length)
             throw new common_1.HttpException('ECM Data ENG1 not found', common_1.HttpStatus.BAD_REQUEST);
@@ -145,7 +159,7 @@ let AircraftService = class AircraftService {
             throw new common_1.HttpException('ECM Data ENG2 not found', common_1.HttpStatus.BAD_REQUEST);
         if (!getEcmDataDto.from || !getEcmDataDto.to) {
             const filteredEcm1 = ecm1.filter((leg) => {
-                const from = new Date(getEcmDataDto.from);
+                const from = new Date();
                 from.setDate(from.getDate() - getEcmDataDto.range);
                 const to = new Date();
                 const legDate = new Date(leg.DATE);
@@ -154,7 +168,7 @@ let AircraftService = class AircraftService {
                     && (legDate < to || legDate.getTime() === to.getTime());
             });
             const filteredEcm2 = ecm2.filter((leg) => {
-                const from = new Date(getEcmDataDto.from);
+                const from = new Date();
                 from.setDate(from.getDate() - getEcmDataDto.range);
                 const to = new Date();
                 const legDate = new Date(leg.DATE);
