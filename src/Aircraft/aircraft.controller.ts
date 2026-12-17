@@ -5,6 +5,8 @@ import { Engine } from 'src/schemas/engine/engine.schema';
 import { CreateAircraftDto } from 'src/dto/aircraft/create-aircraft.dto';
 import { Aircraft } from 'src/schemas/aircraft/aircraft.schema';
 import { InstallEngineDto } from 'src/dto/engine/install-engine.dto';
+import { AddEcmDataDto } from 'src/dto/aircraft/addEcmData.dto';
+import { GetEcmDataDto } from 'src/dto/aircraft/getEcmData.dto';
 
 
 @ApiTags('Aircraft')
@@ -100,4 +102,20 @@ export class AircraftController {
     // async updateLimit(@Body() deleteLimitDto: DeleteLimitDto ) {
     //     return await this.aircraftService.updateLimit(deleteLimitDto);
     // }
+
+    @ApiOperation({ summary: 'Add ECM data' })
+    @ApiResponse({ status: 201, type: Engine })
+    @Post('/ecm/add')
+    @HttpCode(201)
+    async addEcmData(@Body() addEcmDataDto: AddEcmDataDto) {
+        return await this.aircraftService.addEcmData(addEcmDataDto);
+    }
+
+    @ApiOperation({ summary: 'Get ECM data' })
+    @ApiResponse({ status: 201, type: Engine })
+    @Post('/ecm')
+    @HttpCode(201)
+    async getEcmData(@Body() getEcmDataDto: GetEcmDataDto) {
+        return await this.aircraftService.getEcmData(getEcmDataDto);
+    }
 }

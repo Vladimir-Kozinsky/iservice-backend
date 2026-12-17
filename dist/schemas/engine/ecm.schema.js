@@ -23,27 +23,22 @@ __decorate([
     (0, swagger_1.ApiProperty)({ example: '2024-01-30', description: 'Flight phase' }),
     (0, mongoose_1.Prop)({ required: true }),
     __metadata("design:type", String)
-], Ecm.prototype, "phase", void 0);
+], Ecm.prototype, "FPHASE", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ example: '2024-01-30', description: 'Date' }),
     (0, mongoose_1.Prop)({ required: true }),
     __metadata("design:type", String)
-], Ecm.prototype, "date", void 0);
+], Ecm.prototype, "DATE", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ example: 1, description: 'ENGINE_BLEED_VALVE_1' }),
     (0, mongoose_1.Prop)({ required: true }),
     __metadata("design:type", Number)
-], Ecm.prototype, "ENGINE_BLEED_VALVE_1", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ example: 1, description: 'ENGINE_BLEED_VALVE_2' }),
-    (0, mongoose_1.Prop)({ required: true }),
-    __metadata("design:type", Number)
-], Ecm.prototype, "ENGINE_BLEED_VALVE_2", void 0);
+], Ecm.prototype, "ENGINE_BLEED_VALVE", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ example: 0, description: 'ISOLATION_VALVE_LEFT' }),
     (0, mongoose_1.Prop)({ required: true }),
     __metadata("design:type", Number)
-], Ecm.prototype, "ISOLATION_VALVE_LEFT", void 0);
+], Ecm.prototype, "ISOLATION_VALVE", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ example: 0, description: 'ECS_PACK_VALVE_1' }),
     (0, mongoose_1.Prop)({ required: true }),
@@ -78,112 +73,57 @@ __decorate([
     (0, swagger_1.ApiProperty)({ example: 0, description: 'FAN_SPEED_1' }),
     (0, mongoose_1.Prop)({ required: true }),
     __metadata("design:type", Number)
-], Ecm.prototype, "FAN_SPEED_1", void 0);
+], Ecm.prototype, "FAN_SPEED", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ example: 0, description: 'EXHAUST_GAS_TEMP_1' }),
     (0, mongoose_1.Prop)({ required: true }),
     __metadata("design:type", Number)
-], Ecm.prototype, "EXHAUST_GAS_TEMP_1", void 0);
+], Ecm.prototype, "EXHAUST_GAS_TEMP", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ example: 0, description: 'CORE_SPEED_1' }),
     (0, mongoose_1.Prop)({ required: true }),
     __metadata("design:type", Number)
-], Ecm.prototype, "CORE_SPEED_1", void 0);
+], Ecm.prototype, "CORE_SPEED", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ example: 0, description: 'FUEL_FLOW_1' }),
     (0, mongoose_1.Prop)({ required: true }),
     __metadata("design:type", Number)
-], Ecm.prototype, "FUEL_FLOW_1", void 0);
+], Ecm.prototype, "FUEL_FLOW", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ example: 0, description: 'OIL_PRESSURE_1' }),
     (0, mongoose_1.Prop)({ required: true }),
     __metadata("design:type", Number)
-], Ecm.prototype, "OIL_PRESSURE_1", void 0);
+], Ecm.prototype, "OIL_PRESSURE", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ example: 0, description: 'OIL_TEMPERATURE_1' }),
     (0, mongoose_1.Prop)({ required: true }),
     __metadata("design:type", Number)
-], Ecm.prototype, "OIL_TEMPERATURE_1", void 0);
+], Ecm.prototype, "OIL_TEMPERATURE", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ example: 0, description: 'FAN_VIB_FRONT_1' }),
     (0, mongoose_1.Prop)({ required: true }),
     __metadata("design:type", Number)
-], Ecm.prototype, "FAN_VIB_FRONT_1", void 0);
+], Ecm.prototype, "FAN_VIB_FRONT", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ example: 0, description: 'FAN_VIB_REAR_1' }),
     (0, mongoose_1.Prop)({ required: true }),
     __metadata("design:type", Number)
-], Ecm.prototype, "FAN_VIB_REAR_1", void 0);
+], Ecm.prototype, "FAN_VIB_REAR", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ example: 0, description: 'CORE_VIB_FRONT_1' }),
     (0, mongoose_1.Prop)({ required: true }),
     __metadata("design:type", Number)
-], Ecm.prototype, "CORE_VIB_FRONT_1", void 0);
+], Ecm.prototype, "CORE_VIB_FRONT", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ example: 0, description: 'CORE_VIB_REAR_1' }),
     (0, mongoose_1.Prop)({ required: true }),
     __metadata("design:type", Number)
-], Ecm.prototype, "CORE_VIB_REAR_1", void 0);
+], Ecm.prototype, "CORE_VIB_REAR", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ example: 0, description: 'THROTTLE_LEVER_ANGLE_1' }),
     (0, mongoose_1.Prop)({ required: true }),
     __metadata("design:type", Number)
-], Ecm.prototype, "THROTTLE_LEVER_ANGLE_1", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ example: 0, description: 'FAN_SPEED_2' }),
-    (0, mongoose_1.Prop)({ required: true }),
-    __metadata("design:type", Number)
-], Ecm.prototype, "FAN_SPEED_2", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ example: 0, description: 'EXHAUST_GAS_TEMP_2' }),
-    (0, mongoose_1.Prop)({ required: true }),
-    __metadata("design:type", Number)
-], Ecm.prototype, "EXHAUST_GAS_TEMP_2", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ example: 0, description: 'CORE_SPEED_2' }),
-    (0, mongoose_1.Prop)({ required: true }),
-    __metadata("design:type", Number)
-], Ecm.prototype, "CORE_SPEED_2", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ example: 0, description: 'FUEL_FLOW_2' }),
-    (0, mongoose_1.Prop)({ required: true }),
-    __metadata("design:type", Number)
-], Ecm.prototype, "FUEL_FLOW_2", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ example: 0, description: 'OIL_PRESSURE_2' }),
-    (0, mongoose_1.Prop)({ required: true }),
-    __metadata("design:type", Number)
-], Ecm.prototype, "OIL_PRESSURE_2", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ example: 0, description: 'OIL_TEMPERATURE_2' }),
-    (0, mongoose_1.Prop)({ required: true }),
-    __metadata("design:type", Number)
-], Ecm.prototype, "OIL_TEMPERATURE_2", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ example: 0, description: 'FAN_VIB_FRONT_2' }),
-    (0, mongoose_1.Prop)({ required: true }),
-    __metadata("design:type", Number)
-], Ecm.prototype, "FAN_VIB_FRONT_2", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ example: 0, description: 'FAN_VIB_REAR_2' }),
-    (0, mongoose_1.Prop)({ required: true }),
-    __metadata("design:type", Number)
-], Ecm.prototype, "FAN_VIB_REAR_2", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ example: 0, description: 'CORE_VIB_FRONT_2' }),
-    (0, mongoose_1.Prop)({ required: true }),
-    __metadata("design:type", Number)
-], Ecm.prototype, "CORE_VIB_FRONT_2", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ example: 0, description: 'CORE_VIB_REAR_2' }),
-    (0, mongoose_1.Prop)({ required: true }),
-    __metadata("design:type", Number)
-], Ecm.prototype, "CORE_VIB_REAR_2", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ example: 0, description: 'THROTTLE_LEVER_ANGLE_2' }),
-    (0, mongoose_1.Prop)({ required: true }),
-    __metadata("design:type", Number)
-], Ecm.prototype, "THROTTLE_LEVER_ANGLE_2", void 0);
+], Ecm.prototype, "THROTTLE_LEVER_ANGLE", void 0);
 Ecm = __decorate([
     (0, mongoose_1.Schema)()
 ], Ecm);

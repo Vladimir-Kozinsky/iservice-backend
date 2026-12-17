@@ -1,11 +1,14 @@
 import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
+import { AddEcmDataDto } from 'src/dto/aircraft/addEcmData.dto';
 import { CreateAircraftDto } from 'src/dto/aircraft/create-aircraft.dto';
+import { GetEcmDataDto } from 'src/dto/aircraft/getEcmData.dto';
 import { InstallEngineDto } from 'src/dto/engine/install-engine.dto';
 import { Aircraft } from 'src/schemas/aircraft/aircraft.schema';
 import { Limit } from 'src/schemas/aircraft/limit.schema';
 import { Apu } from 'src/schemas/apu/apu.schema';
+import { Ecm } from 'src/schemas/engine/ecm.schema';
 import { Engine } from 'src/schemas/engine/engine.schema';
 import { Gear } from 'src/schemas/gear/gear.schema';
 
@@ -93,7 +96,7 @@ export class AircraftService {
         const removalData = Object.assign(removalDataDto, { engine: engine.msn });
         engine.engineHistory.push(removalData);
         engine.position = 0;
-        await engine.save();     
+        await engine.save();
 
         return engine;
     }
@@ -193,4 +196,185 @@ export class AircraftService {
     //     return gear;
     // }
 
+    async addEcmData(addEcmDataDto: AddEcmDataDto) {
+        const engine1 = await this.engineModel.findOne({ _id: addEcmDataDto.engines[0] });
+        if (!engine1) throw new HttpException('Engine 1 not found', HttpStatus.BAD_REQUEST);
+
+        const engine2 = await this.engineModel.findOne({ _id: addEcmDataDto.engines[1] });
+        if (!engine2) throw new HttpException('Engine 2 not found', HttpStatus.BAD_REQUEST);
+
+
+        const parseRecord = (line: string) => {
+            const arr = line.split("#");
+
+            const common = {
+                aircraft: arr[0],
+                FPHASE: arr[1],
+                DATE: arr[2],
+                ISOLATION_VALVE: +arr[5],
+                ECS_PACK_VALVE_1: +arr[6],
+                ECS_PACK_VALVE_2: +arr[7],
+                ALTITUDE: +arr[8],
+                TOTAL_AIR_TEMPERATURE: +arr[9],
+                COMPUTED_AIR_SPEED: +arr[10],
+                MACH: +arr[11],
+            };
+
+            return {
+                eng1: {
+                    ...common,
+                    ENGINE_BLEED_VALVE: +arr[3],
+                    FAN_SPEED: +arr[12],
+                    EXHAUST_GAS_TEMP: +arr[13],
+                    CORE_SPEED: +arr[14],
+                    FUEL_FLOW: +arr[15],
+                    OIL_PRESSURE: +arr[16],
+                    OIL_TEMPERATURE: +arr[17],
+                    FAN_VIB_FRONT: +arr[18],
+                    FAN_VIB_REAR: +arr[19],
+                    CORE_VIB_FRONT: +arr[20],
+                    CORE_VIB_REAR: +arr[21],
+                    THROTTLE_LEVER_ANGLE: +arr[22],
+                },
+
+                eng2: {
+                    ...common,
+                    ENGINE_BLEED_VALVE: +arr[4],
+                    FAN_SPEED: +arr[23],
+                    EXHAUST_GAS_TEMP: +arr[24],
+                    CORE_SPEED: +arr[25],
+                    FUEL_FLOW: +arr[26],
+                    OIL_PRESSURE: +arr[27],
+                    OIL_TEMPERATURE: +arr[28],
+                    FAN_VIB_FRONT: +arr[29],
+                    FAN_VIB_REAR: +arr[30],
+                    CORE_VIB_FRONT: +arr[31],
+                    CORE_VIB_REAR: +arr[32],
+                    THROTTLE_LEVER_ANGLE: +arr[33],
+                },
+            };
+        };
+
+        const engCruiseData = parseRecord(addEcmDataDto.cruise)
+        const engTakeoffData = parseRecord(addEcmDataDto.takeoff)
+
+
+        if (engine1.position === 1) {
+
+            engine1.ecm.push(engCruiseData.eng1);
+            engine1.ecm.push(engTakeoffData.eng1);
+
+            await engine1.save();
+
+        } else {
+            engine1.ecm.push(engCruiseData.eng2);
+            engine1.ecm.push(engTakeoffData.eng2);
+            await engine1.save();
+
+        }
+
+        if (engine2.position === 2) {
+
+            engine2.ecm.push(engCruiseData.eng2);
+            engine2.ecm.push(engTakeoffData.eng2);
+
+            await engine2.save();
+
+        } else {
+            engine2.ecm.push(engCruiseData.eng1);
+            engine2.ecm.push(engTakeoffData.eng1);
+            await engine2.save();
+
+        }
+
+
+        return { message: 'ECM Data added' }
+
+    }
+
+    async getEcmData(getEcmDataDto: GetEcmDataDto) {
+        const engine1 = await this.engineModel.findOne({ _id: getEcmDataDto.engines[0] });
+        if (!engine1) throw new HttpException('Engine 1 not found', HttpStatus.BAD_REQUEST);
+        const engine2 = await this.engineModel.findOne({ _id: getEcmDataDto.engines[1] });
+        if (!engine2) throw new HttpException('Engine 2 not found', HttpStatus.BAD_REQUEST);
+
+        const ecm1 = engine1.ecm
+        if (!ecm1.length) throw new HttpException('ECM Data ENG1 not found', HttpStatus.BAD_REQUEST);
+        const ecm2 = engine2.ecm
+        if (!ecm2.length) throw new HttpException('ECM Data ENG2 not found', HttpStatus.BAD_REQUEST);
+
+        if (!getEcmDataDto.from || !getEcmDataDto.to) {
+
+            const filteredEcm1 = ecm1.filter((leg: Ecm) => {
+                const from = new Date(getEcmDataDto.from);
+                from.setDate(from.getDate() - getEcmDataDto.range);
+                const to = new Date();
+                const legDate = new Date(leg.DATE)
+
+                console.log(from, to)
+                return (legDate > from || legDate.getTime() === from.getTime())
+                    && (legDate < to || legDate.getTime() === to.getTime())
+            })
+
+            const filteredEcm2 = ecm2.filter((leg: Ecm) => {
+                const from = new Date(getEcmDataDto.from);
+                from.setDate(from.getDate() - getEcmDataDto.range);
+                const to = new Date();
+                const legDate = new Date(leg.DATE)
+                return (legDate > from || legDate.getTime() === from.getTime())
+                    && (legDate < to || legDate.getTime() === to.getTime())
+            })
+
+            const sortedEcm1 = this.sortLegs(filteredEcm1);
+            const sortedEcm2 = this.sortLegs(filteredEcm2);
+
+            return {
+                eng1: sortedEcm1,
+                eng2: sortedEcm2
+            }
+        }
+
+        const filteredEcm1 = ecm1.filter((leg: Ecm) => {
+            const from = new Date(getEcmDataDto.from);
+            const to = new Date(getEcmDataDto.to);
+            const legDate = new Date(leg.DATE)
+            return (legDate > from || legDate.getTime() === from.getTime())
+                && (legDate < to || legDate.getTime() === to.getTime())
+        })
+
+        const filteredEcm2 = ecm2.filter((leg: Ecm) => {
+            const from = new Date(getEcmDataDto.from);
+            const to = new Date(getEcmDataDto.to);
+            const legDate = new Date(leg.DATE)
+            return (legDate > from || legDate.getTime() === from.getTime())
+                && (legDate < to || legDate.getTime() === to.getTime())
+        })
+
+        const sortedEcm1 = this.sortLegs(filteredEcm1);
+        const sortedEcm2 = this.sortLegs(filteredEcm2);
+
+
+
+
+
+        return {
+            eng1: sortedEcm1,
+            eng2: sortedEcm2
+        }
+
+
+    }
+
+
+    private sortLegs(legs: Ecm[]) {
+        return legs.sort((a: Ecm, b: Ecm) => {
+            const aLegDate = new Date(`${a.DATE}`);
+            const bLegDate = new Date(`${b.DATE}`);
+            if (aLegDate.getTime() < bLegDate.getTime()) return -1;
+            if (aLegDate.getTime() > bLegDate.getTime()) return 1;
+            return 0;
+        })
+    }
+
 }
+

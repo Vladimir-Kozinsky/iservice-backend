@@ -20,6 +20,8 @@ const engine_schema_1 = require("../schemas/engine/engine.schema");
 const create_aircraft_dto_1 = require("../dto/aircraft/create-aircraft.dto");
 const aircraft_schema_1 = require("../schemas/aircraft/aircraft.schema");
 const install_engine_dto_1 = require("../dto/engine/install-engine.dto");
+const addEcmData_dto_1 = require("../dto/aircraft/addEcmData.dto");
+const getEcmData_dto_1 = require("../dto/aircraft/getEcmData.dto");
 let AircraftController = class AircraftController {
     constructor(aircraftService) {
         this.aircraftService = aircraftService;
@@ -35,6 +37,12 @@ let AircraftController = class AircraftController {
     }
     async removeEngine(removalDataDto) {
         return await this.aircraftService.removeEngine(removalDataDto);
+    }
+    async addEcmData(addEcmDataDto) {
+        return await this.aircraftService.addEcmData(addEcmDataDto);
+    }
+    async getEcmData(getEcmDataDto) {
+        return await this.aircraftService.getEcmData(getEcmDataDto);
     }
 };
 __decorate([
@@ -76,6 +84,26 @@ __decorate([
     __metadata("design:paramtypes", [install_engine_dto_1.InstallEngineDto]),
     __metadata("design:returntype", Promise)
 ], AircraftController.prototype, "removeEngine", null);
+__decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Add ECM data' }),
+    (0, swagger_1.ApiResponse)({ status: 201, type: engine_schema_1.Engine }),
+    (0, common_1.Post)('/ecm/add'),
+    (0, common_1.HttpCode)(201),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [addEcmData_dto_1.AddEcmDataDto]),
+    __metadata("design:returntype", Promise)
+], AircraftController.prototype, "addEcmData", null);
+__decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Get ECM data' }),
+    (0, swagger_1.ApiResponse)({ status: 201, type: engine_schema_1.Engine }),
+    (0, common_1.Post)('/ecm'),
+    (0, common_1.HttpCode)(201),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [getEcmData_dto_1.GetEcmDataDto]),
+    __metadata("design:returntype", Promise)
+], AircraftController.prototype, "getEcmData", null);
 AircraftController = __decorate([
     (0, swagger_1.ApiTags)('Aircraft'),
     (0, common_1.Controller)('/aircraft'),

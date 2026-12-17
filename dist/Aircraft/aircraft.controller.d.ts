@@ -28,6 +28,8 @@ import { Engine } from 'src/schemas/engine/engine.schema';
 import { CreateAircraftDto } from 'src/dto/aircraft/create-aircraft.dto';
 import { Aircraft } from 'src/schemas/aircraft/aircraft.schema';
 import { InstallEngineDto } from 'src/dto/engine/install-engine.dto';
+import { AddEcmDataDto } from 'src/dto/aircraft/addEcmData.dto';
+import { GetEcmDataDto } from 'src/dto/aircraft/getEcmData.dto';
 export declare class AircraftController {
     private readonly aircraftService;
     constructor(aircraftService: AircraftService);
@@ -43,4 +45,11 @@ export declare class AircraftController {
     removeEngine(removalDataDto: InstallEngineDto): Promise<import("mongoose").Document<unknown, {}, Engine> & Omit<Engine & Required<{
         _id: import("mongoose").Types.ObjectId;
     }>, never>>;
+    addEcmData(addEcmDataDto: AddEcmDataDto): Promise<{
+        message: string;
+    }>;
+    getEcmData(getEcmDataDto: GetEcmDataDto): Promise<{
+        eng1: import("../schemas/engine/ecm.schema").Ecm[];
+        eng2: import("../schemas/engine/ecm.schema").Ecm[];
+    }>;
 }

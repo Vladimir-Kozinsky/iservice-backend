@@ -23,11 +23,14 @@
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
 import { Model } from 'mongoose';
+import { AddEcmDataDto } from 'src/dto/aircraft/addEcmData.dto';
 import { CreateAircraftDto } from 'src/dto/aircraft/create-aircraft.dto';
+import { GetEcmDataDto } from 'src/dto/aircraft/getEcmData.dto';
 import { InstallEngineDto } from 'src/dto/engine/install-engine.dto';
 import { Aircraft } from 'src/schemas/aircraft/aircraft.schema';
 import { Limit } from 'src/schemas/aircraft/limit.schema';
 import { Apu } from 'src/schemas/apu/apu.schema';
+import { Ecm } from 'src/schemas/engine/ecm.schema';
 import { Engine } from 'src/schemas/engine/engine.schema';
 import { Gear } from 'src/schemas/gear/gear.schema';
 export declare class AircraftService {
@@ -49,4 +52,12 @@ export declare class AircraftService {
     removeEngine(removalDataDto: InstallEngineDto): Promise<import("mongoose").Document<unknown, {}, Engine> & Omit<Engine & Required<{
         _id: import("mongoose").Types.ObjectId;
     }>, never>>;
+    addEcmData(addEcmDataDto: AddEcmDataDto): Promise<{
+        message: string;
+    }>;
+    getEcmData(getEcmDataDto: GetEcmDataDto): Promise<{
+        eng1: Ecm[];
+        eng2: Ecm[];
+    }>;
+    private sortLegs;
 }
