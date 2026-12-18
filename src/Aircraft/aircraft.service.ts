@@ -197,11 +197,6 @@ export class AircraftService {
     // }
 
     async addEcmData(addEcmDataDto: AddEcmDataDto) {
-        const engine1 = await this.engineModel.findOne({ _id: addEcmDataDto.engines[0] });
-        if (!engine1) throw new HttpException('Engine 1 not found', HttpStatus.BAD_REQUEST);
-
-        const engine2 = await this.engineModel.findOne({ _id: addEcmDataDto.engines[1] });
-        if (!engine2) throw new HttpException('Engine 2 not found', HttpStatus.BAD_REQUEST);
 
 
         const parseRecord = (line: string) => {
@@ -257,6 +252,31 @@ export class AircraftService {
 
         const engCruiseData = parseRecord(addEcmDataDto.cruise)
         const engTakeoffData = parseRecord(addEcmDataDto.takeoff)
+
+        const exists = await this.engineModel.exists({
+            _id: addEcmDataDto.engines[0],
+            "ecm.DATE": engCruiseData.eng1.DATE
+        });
+
+        if (exists) throw new HttpException('This flight is already adedd', HttpStatus.BAD_REQUEST);
+
+        const exists2 = await this.engineModel.exists({
+            _id: addEcmDataDto.engines[1],
+            "ecm.DATE": engCruiseData.eng2.DATE
+        });
+
+        if (exists2) throw new HttpException('This flight is already added', HttpStatus.BAD_REQUEST);
+
+        const engine1 = await this.engineModel.findOne({ _id: addEcmDataDto.engines[0] });
+        if (!engine1) throw new HttpException('Engine 1 not found', HttpStatus.BAD_REQUEST);
+
+        const engine2 = await this.engineModel.findOne({ _id: addEcmDataDto.engines[1] });
+        if (!engine2) throw new HttpException('Engine 2 not found', HttpStatus.BAD_REQUEST);
+
+
+
+
+
 
 
         if (engine1.position === 1) {
@@ -328,7 +348,6 @@ export class AircraftService {
                 const to = new Date();
                 const legDate = new Date(leg.DATE)
 
-                console.log(from, to)
 
                 return (legDate > from || legDate.getTime() === from.getTime())
                     && (legDate < to || legDate.getTime() === to.getTime())

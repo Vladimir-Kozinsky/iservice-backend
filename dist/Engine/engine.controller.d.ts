@@ -35,9 +35,7 @@ export declare class EngineController {
     add(createUserDto: CreateEngineDto): Promise<import("mongoose").Document<unknown, {}, Engine> & Omit<Engine & Required<{
         _id: Types.ObjectId;
     }>, never>>;
-    getEngines(): Promise<(import("mongoose").Document<unknown, {}, Engine> & Omit<Engine & Required<{
-        _id: Types.ObjectId;
-    }>, never>)[]>;
+    getEngines(): Promise<Engine[]>;
     getInstalledEngines(getEngineDto: {
         id: Types.ObjectId;
     }): Promise<import("mongoose").Document<unknown, {}, Engine> & Omit<Engine & Required<{

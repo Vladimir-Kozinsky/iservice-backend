@@ -81,12 +81,6 @@ let AircraftService = class AircraftService {
         return engine;
     }
     async addEcmData(addEcmDataDto) {
-        const engine1 = await this.engineModel.findOne({ _id: addEcmDataDto.engines[0] });
-        if (!engine1)
-            throw new common_1.HttpException('Engine 1 not found', common_1.HttpStatus.BAD_REQUEST);
-        const engine2 = await this.engineModel.findOne({ _id: addEcmDataDto.engines[1] });
-        if (!engine2)
-            throw new common_1.HttpException('Engine 2 not found', common_1.HttpStatus.BAD_REQUEST);
         const parseRecord = (line) => {
             const arr = line.split("#");
             const common = {
@@ -108,6 +102,24 @@ let AircraftService = class AircraftService {
         };
         const engCruiseData = parseRecord(addEcmDataDto.cruise);
         const engTakeoffData = parseRecord(addEcmDataDto.takeoff);
+        const exists = await this.engineModel.exists({
+            _id: addEcmDataDto.engines[0],
+            "ecm.DATE": engCruiseData.eng1.DATE
+        });
+        if (exists)
+            throw new common_1.HttpException('This flight is already adedd', common_1.HttpStatus.BAD_REQUEST);
+        const exists2 = await this.engineModel.exists({
+            _id: addEcmDataDto.engines[1],
+            "ecm.DATE": engCruiseData.eng2.DATE
+        });
+        if (exists2)
+            throw new common_1.HttpException('This flight is already added', common_1.HttpStatus.BAD_REQUEST);
+        const engine1 = await this.engineModel.findOne({ _id: addEcmDataDto.engines[0] });
+        if (!engine1)
+            throw new common_1.HttpException('Engine 1 not found', common_1.HttpStatus.BAD_REQUEST);
+        const engine2 = await this.engineModel.findOne({ _id: addEcmDataDto.engines[1] });
+        if (!engine2)
+            throw new common_1.HttpException('Engine 2 not found', common_1.HttpStatus.BAD_REQUEST);
         if (engine1.position === 1) {
             engine1.ecm.push(engCruiseData.eng1);
             engine1.ecm.push(engTakeoffData.eng1);
@@ -163,7 +175,6 @@ let AircraftService = class AircraftService {
                 from.setDate(from.getDate() - getEcmDataDto.range);
                 const to = new Date();
                 const legDate = new Date(leg.DATE);
-                console.log(from, to);
                 return (legDate > from || legDate.getTime() === from.getTime())
                     && (legDate < to || legDate.getTime() === to.getTime());
             });
