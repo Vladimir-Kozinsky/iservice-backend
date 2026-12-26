@@ -17,12 +17,15 @@ const request_module_1 = require("./request/request.module");
 const order_module_1 = require("./order/order.module");
 const engine_module_1 = require("./Engine/engine.module");
 const aircraft_module_1 = require("./Aircraft/aircraft.module");
+const apu_module_1 = require("./Apu/apu.module");
+const leg_module_1 = require("./Leg/leg.module");
+const gear_module_1 = require("./Gear/gear.module");
 let AppModule = class AppModule {
 };
 AppModule = __decorate([
     (0, common_1.Module)({
         imports: [mongoose_1.MongooseModule.forRoot('mongodb+srv://user1:user1@cluster0.73gv4by.mongodb.net/?appName=Cluster0'),
-            auth_module_1.AuthModule, unit_module_1.UnitModule, tool_module_1.ToolModule, request_module_1.RequestModule, order_module_1.OrderModule, aircraft_module_1.AircraftModule, engine_module_1.EngineModule],
+            auth_module_1.AuthModule, unit_module_1.UnitModule, tool_module_1.ToolModule, request_module_1.RequestModule, order_module_1.OrderModule, aircraft_module_1.AircraftModule, engine_module_1.EngineModule, apu_module_1.ApuModule, leg_module_1.LegModule, gear_module_1.GearModule],
         controllers: [],
         providers: [app_service_1.AppService],
     })

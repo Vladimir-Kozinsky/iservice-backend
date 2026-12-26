@@ -22,6 +22,13 @@ const aircraft_schema_1 = require("../schemas/aircraft/aircraft.schema");
 const install_engine_dto_1 = require("../dto/engine/install-engine.dto");
 const addEcmData_dto_1 = require("../dto/aircraft/addEcmData.dto");
 const getEcmData_dto_1 = require("../dto/aircraft/getEcmData.dto");
+const install_apu_dto_1 = require("../dto/apu/install-apu.dto");
+const create_limit_dto_1 = require("../dto/create-limit.dto");
+const delete_limit_dto_1 = require("../dto/delete-limit.dto");
+const apu_schema_1 = require("../schemas/apu/apu.schema");
+const limit_schema_1 = require("../schemas/aircraft/limit.schema");
+const install_gear_dto_1 = require("../dto/gear/install-gear.dto");
+const gear_schema_1 = require("../schemas/gear/gear.schema");
 let AircraftController = class AircraftController {
     constructor(aircraftService) {
         this.aircraftService = aircraftService;
@@ -37,6 +44,24 @@ let AircraftController = class AircraftController {
     }
     async removeEngine(removalDataDto) {
         return await this.aircraftService.removeEngine(removalDataDto);
+    }
+    async installApu(installDataDto) {
+        return await this.aircraftService.installApu(installDataDto);
+    }
+    async removeApu(removalDataDto) {
+        return await this.aircraftService.removeApu(removalDataDto);
+    }
+    async addLimit(createLimitDto) {
+        return await this.aircraftService.addLimit(createLimitDto);
+    }
+    async delLimit(deleteLimitDto) {
+        return await this.aircraftService.delLimit(deleteLimitDto);
+    }
+    async installGear(installDataDto) {
+        return await this.aircraftService.installGear(installDataDto);
+    }
+    async removeGear(removalDataDto) {
+        return await this.aircraftService.removeGear(removalDataDto);
     }
     async addEcmData(addEcmDataDto) {
         return await this.aircraftService.addEcmData(addEcmDataDto);
@@ -84,6 +109,66 @@ __decorate([
     __metadata("design:paramtypes", [install_engine_dto_1.InstallEngineDto]),
     __metadata("design:returntype", Promise)
 ], AircraftController.prototype, "removeEngine", null);
+__decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Install APU' }),
+    (0, swagger_1.ApiResponse)({ status: 201, type: [engine_schema_1.Engine] }),
+    (0, common_1.Post)('/apu/install'),
+    (0, common_1.HttpCode)(201),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [install_apu_dto_1.InstallApuDto]),
+    __metadata("design:returntype", Promise)
+], AircraftController.prototype, "installApu", null);
+__decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Remove APU' }),
+    (0, swagger_1.ApiResponse)({ status: 201, type: apu_schema_1.Apu }),
+    (0, common_1.Post)('/apu/remove'),
+    (0, common_1.HttpCode)(201),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [install_apu_dto_1.InstallApuDto]),
+    __metadata("design:returntype", Promise)
+], AircraftController.prototype, "removeApu", null);
+__decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Add new limit' }),
+    (0, swagger_1.ApiResponse)({ status: 201, type: aircraft_schema_1.Aircraft }),
+    (0, common_1.Post)('/limit/add'),
+    (0, common_1.HttpCode)(201),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [create_limit_dto_1.CreateLimitDto]),
+    __metadata("design:returntype", Promise)
+], AircraftController.prototype, "addLimit", null);
+__decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Delete limit' }),
+    (0, swagger_1.ApiResponse)({ status: 201, type: limit_schema_1.Limit }),
+    (0, common_1.Post)('/limit/delete'),
+    (0, common_1.HttpCode)(201),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [delete_limit_dto_1.DeleteLimitDto]),
+    __metadata("design:returntype", Promise)
+], AircraftController.prototype, "delLimit", null);
+__decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Install Gear' }),
+    (0, swagger_1.ApiResponse)({ status: 201, type: [engine_schema_1.Engine] }),
+    (0, common_1.Post)('/gear/install'),
+    (0, common_1.HttpCode)(201),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [install_gear_dto_1.InstallGearDto]),
+    __metadata("design:returntype", Promise)
+], AircraftController.prototype, "installGear", null);
+__decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Remove gear' }),
+    (0, swagger_1.ApiResponse)({ status: 201, type: gear_schema_1.Gear }),
+    (0, common_1.Post)('/gear/remove'),
+    (0, common_1.HttpCode)(201),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [install_gear_dto_1.InstallGearDto]),
+    __metadata("design:returntype", Promise)
+], AircraftController.prototype, "removeGear", null);
 __decorate([
     (0, swagger_1.ApiOperation)({ summary: 'Add ECM data' }),
     (0, swagger_1.ApiResponse)({ status: 201, type: engine_schema_1.Engine }),

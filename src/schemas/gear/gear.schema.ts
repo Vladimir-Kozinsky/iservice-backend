@@ -4,7 +4,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import mongoose, { HydratedDocument, Types } from 'mongoose';
 import { GearHistory } from './gearHistory.schema';
 import { GearLimit } from './gearLimit.schema';
-import { Leg } from '../aircraft/leg.schema';
+import { Leg } from '../leg/leg.schema';
 
 export type GearDocument = HydratedDocument<Gear>;
 

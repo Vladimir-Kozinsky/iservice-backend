@@ -2,7 +2,7 @@ import mongoose, { HydratedDocument, Types } from 'mongoose';
 import { EngineHistory } from './engineHistory.schema';
 import { Cfm56Limit } from './cfm56Limit.schema';
 import { Ecm } from './ecm.schema';
-import { Leg } from '../aircraft/leg.schema';
+import { Leg } from '../leg/leg.schema';
 export type EngineDocument = HydratedDocument<Engine>;
 export declare class Engine {
     _id: Types.ObjectId;

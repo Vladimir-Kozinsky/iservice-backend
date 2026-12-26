@@ -7,6 +7,13 @@ import { Aircraft } from 'src/schemas/aircraft/aircraft.schema';
 import { InstallEngineDto } from 'src/dto/engine/install-engine.dto';
 import { AddEcmDataDto } from 'src/dto/aircraft/addEcmData.dto';
 import { GetEcmDataDto } from 'src/dto/aircraft/getEcmData.dto';
+import { InstallApuDto } from 'src/dto/apu/install-apu.dto';
+import { CreateLimitDto } from 'src/dto/create-limit.dto';
+import { DeleteLimitDto } from 'src/dto/delete-limit.dto';
+import { Apu } from 'src/schemas/apu/apu.schema';
+import { Limit } from 'src/schemas/aircraft/limit.schema';
+import { InstallGearDto } from 'src/dto/gear/install-gear.dto';
+import { Gear } from 'src/schemas/gear/gear.schema';
 
 
 @ApiTags('Aircraft')
@@ -37,7 +44,7 @@ export class AircraftController {
     async installEngine(@Body() installDataDto: InstallEngineDto) {
         return await this.aircraftService.installEngine(installDataDto);
     }
-   
+
     @ApiOperation({ summary: 'Remove engine' })
     @ApiResponse({ status: 201, type: Engine })
     @Post('/engine/remove')
@@ -47,59 +54,59 @@ export class AircraftController {
     }
 
 
-    // @ApiOperation({ summary: 'Install APU' })
-    // @ApiResponse({ status: 201, type: [Engine] })
-    // @Post('/apu/install')
-    // @HttpCode(201)
-    // async installApu(@Body() installDataDto: InstallApuDto) {
-    //     return await this.aircraftService.installApu(installDataDto);
-    // }
+    @ApiOperation({ summary: 'Install APU' })
+    @ApiResponse({ status: 201, type: [Engine] })
+    @Post('/apu/install')
+    @HttpCode(201)
+    async installApu(@Body() installDataDto: InstallApuDto) {
+        return await this.aircraftService.installApu(installDataDto);
+    }
 
-    // @ApiOperation({ summary: 'Remove APU' })
-    // @ApiResponse({ status: 201, type: Apu })
-    // @Post('/apu/remove')
-    // @HttpCode(201)
-    // async removeApu(@Body() removalDataDto: InstallApuDto) {
-    //     return await this.aircraftService.removeApu(removalDataDto);
-    // }
+    @ApiOperation({ summary: 'Remove APU' })
+    @ApiResponse({ status: 201, type: Apu })
+    @Post('/apu/remove')
+    @HttpCode(201)
+    async removeApu(@Body() removalDataDto: InstallApuDto) {
+        return await this.aircraftService.removeApu(removalDataDto);
+    }
 
-    // @ApiOperation({ summary: 'Add new limit' })
-    // @ApiResponse({ status: 201, type: Aircraft })
-    // @Post('/limit/add')
-    // @HttpCode(201)
-    // async addLimit(@Body() createLimitDto: CreateLimitDto ) {
-    //     return await this.aircraftService.addLimit(createLimitDto);
-    // }
+    @ApiOperation({ summary: 'Add new limit' })
+    @ApiResponse({ status: 201, type: Aircraft })
+    @Post('/limit/add')
+    @HttpCode(201)
+    async addLimit(@Body() createLimitDto: CreateLimitDto) {
+        return await this.aircraftService.addLimit(createLimitDto);
+    }
 
-    // @ApiOperation({ summary: 'Delete limit' })
-    // @ApiResponse({ status: 201, type: Limit })
-    // @Post('/limit/delete')
-    // @HttpCode(201)
-    // async delLimit(@Body() deleteLimitDto: DeleteLimitDto ) {
-    //     return await this.aircraftService.delLimit(deleteLimitDto);
-    // }
+    @ApiOperation({ summary: 'Delete limit' })
+    @ApiResponse({ status: 201, type: Limit })
+    @Post('/limit/delete')
+    @HttpCode(201)
+    async delLimit(@Body() deleteLimitDto: DeleteLimitDto) {
+        return await this.aircraftService.delLimit(deleteLimitDto);
+    }
 
-    // @ApiOperation({ summary: 'Install Gear' })
-    // @ApiResponse({ status: 201, type: [Engine] })
-    // @Post('/gear/install')
-    // @HttpCode(201)
-    // async installGear(@Body() installDataDto: InstallGearDto) {
-    //     return await this.aircraftService.installGear(installDataDto);
-    // }
+    @ApiOperation({ summary: 'Install Gear' })
+    @ApiResponse({ status: 201, type: [Engine] })
+    @Post('/gear/install')
+    @HttpCode(201)
+    async installGear(@Body() installDataDto: InstallGearDto) {
+        return await this.aircraftService.installGear(installDataDto);
+    }
 
-    // @ApiOperation({ summary: 'Remove gear' })
-    // @ApiResponse({ status: 201, type: Gear })
-    // @Post('/gear/remove')
-    // @HttpCode(201)
-    // async removeGear(@Body() removalDataDto: InstallGearDto) {
-    //     return await this.aircraftService.removeGear(removalDataDto);
-    // }
+    @ApiOperation({ summary: 'Remove gear' })
+    @ApiResponse({ status: 201, type: Gear })
+    @Post('/gear/remove')
+    @HttpCode(201)
+    async removeGear(@Body() removalDataDto: InstallGearDto) {
+        return await this.aircraftService.removeGear(removalDataDto);
+    }
 
     // @ApiOperation({ summary: 'Update limit' })
     // @ApiResponse({ status: 201, type: Limit })
     // @Post('/limit/update')
     // @HttpCode(201)
-    // async updateLimit(@Body() deleteLimitDto: DeleteLimitDto ) {
+    // async updateLimit(@Body() deleteLimitDto: DeleteLimitDto) {
     //     return await this.aircraftService.updateLimit(deleteLimitDto);
     // }
 

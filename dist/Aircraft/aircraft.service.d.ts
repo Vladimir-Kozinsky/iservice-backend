@@ -26,7 +26,11 @@ import { Model } from 'mongoose';
 import { AddEcmDataDto } from 'src/dto/aircraft/addEcmData.dto';
 import { CreateAircraftDto } from 'src/dto/aircraft/create-aircraft.dto';
 import { GetEcmDataDto } from 'src/dto/aircraft/getEcmData.dto';
+import { InstallApuDto } from 'src/dto/apu/install-apu.dto';
+import { CreateLimitDto } from 'src/dto/create-limit.dto';
+import { DeleteLimitDto } from 'src/dto/delete-limit.dto';
 import { InstallEngineDto } from 'src/dto/engine/install-engine.dto';
+import { InstallGearDto } from 'src/dto/gear/install-gear.dto';
 import { Aircraft } from 'src/schemas/aircraft/aircraft.schema';
 import { Limit } from 'src/schemas/aircraft/limit.schema';
 import { Apu } from 'src/schemas/apu/apu.schema';
@@ -49,7 +53,24 @@ export declare class AircraftService {
     installEngine(installDataDto: InstallEngineDto): Promise<import("mongoose").Document<unknown, {}, Engine> & Omit<Engine & Required<{
         _id: import("mongoose").Types.ObjectId;
     }>, never>>;
+    installApu(installDataDto: InstallApuDto): Promise<import("mongoose").Document<unknown, {}, Apu> & Omit<Apu & Required<{
+        _id: import("mongoose").Types.ObjectId;
+    }>, never>>;
     removeEngine(removalDataDto: InstallEngineDto): Promise<import("mongoose").Document<unknown, {}, Engine> & Omit<Engine & Required<{
+        _id: import("mongoose").Types.ObjectId;
+    }>, never>>;
+    removeApu(removalDataDto: InstallApuDto): Promise<import("mongoose").Document<unknown, {}, Apu> & Omit<Apu & Required<{
+        _id: import("mongoose").Types.ObjectId;
+    }>, never>>;
+    addLimit(createLimitDto: CreateLimitDto): Promise<import("mongoose").Document<unknown, {}, Aircraft> & Omit<Aircraft & Required<{
+        _id: import("mongoose").Types.ObjectId;
+    }>, never>>;
+    delLimit(deleteLimitDto: DeleteLimitDto): Promise<string>;
+    updateLimit(deleteLimitDto: DeleteLimitDto): Promise<import("mongoose").UpdateWriteOpResult>;
+    installGear(installDataDto: InstallGearDto): Promise<import("mongoose").Document<unknown, {}, Gear> & Omit<Gear & Required<{
+        _id: import("mongoose").Types.ObjectId;
+    }>, never>>;
+    removeGear(removalDataDto: InstallGearDto): Promise<import("mongoose").Document<unknown, {}, Gear> & Omit<Gear & Required<{
         _id: import("mongoose").Types.ObjectId;
     }>, never>>;
     addEcmData(addEcmDataDto: AddEcmDataDto): Promise<{

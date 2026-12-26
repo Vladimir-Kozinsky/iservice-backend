@@ -6,7 +6,7 @@ import { Engine } from '../engine/engine.schema';
 import { Apu } from '../apu/apu.schema';
 import { Gear } from '../gear/gear.schema';
 import { Limit } from './limit.schema';
-import { Leg } from './leg.schema';
+import { Leg } from '../leg/leg.schema';
 
 export type AircraftDocument = HydratedDocument<Aircraft>;
 

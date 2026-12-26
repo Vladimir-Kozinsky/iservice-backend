@@ -1,7 +1,7 @@
-import { Leg } from "src/schemas/aircraft/leg.schema";
 import { Cfm56Limit } from "src/schemas/engine/cfm56Limit.schema";
 import { Ecm } from "src/schemas/engine/ecm.schema";
 import { EngineHistory } from "src/schemas/engine/engineHistory.schema";
+import { Leg } from "src/schemas/leg/leg.schema";
 export declare class CreateEngineDto {
     readonly type: string;
     readonly thrust: string;

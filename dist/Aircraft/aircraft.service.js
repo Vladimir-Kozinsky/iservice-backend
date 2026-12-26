@@ -62,6 +62,22 @@ let AircraftService = class AircraftService {
         await aircraft.save();
         return engine;
     }
+    async installApu(installDataDto) {
+        const apu = await this.apuModel.findOne({ msn: installDataDto.apu });
+        if (!apu)
+            throw new common_1.HttpException('Apu not found', common_1.HttpStatus.BAD_REQUEST);
+        const aircraft = await this.aircraftModel.findOne({ msn: installDataDto.aircraft });
+        if (!aircraft)
+            throw new common_1.HttpException('Aircraft not found', common_1.HttpStatus.BAD_REQUEST);
+        const installedApu = aircraft.apu;
+        if (installedApu)
+            throw new common_1.HttpException('Apu has already installed', common_1.HttpStatus.BAD_REQUEST);
+        aircraft.apu = apu;
+        await aircraft.save();
+        apu.apuHistory.push(installDataDto);
+        await apu.save();
+        return apu;
+    }
     async removeEngine(removalDataDto) {
         const engine = await this.engineModel.findOne({ _id: removalDataDto.engine });
         if (!engine)
@@ -79,6 +95,84 @@ let AircraftService = class AircraftService {
         engine.position = 0;
         await engine.save();
         return engine;
+    }
+    async removeApu(removalDataDto) {
+        const apu = await this.apuModel.findOne({ msn: removalDataDto.apu });
+        if (!apu)
+            throw new common_1.HttpException('Engine not found', common_1.HttpStatus.BAD_REQUEST);
+        const aircraft = await this.aircraftModel.findOne({ msn: removalDataDto.aircraft });
+        if (!aircraft)
+            throw new common_1.HttpException('Aircraft not found', common_1.HttpStatus.BAD_REQUEST);
+        apu.apuHistory.push(removalDataDto);
+        await apu.save();
+        aircraft.apu = null;
+        await aircraft.save();
+        return apu;
+    }
+    async addLimit(createLimitDto) {
+        const limit = await this.limitModel.create(createLimitDto);
+        const aircraft = await this.aircraftModel.findOne({ msn: createLimitDto.msn })
+            .populate('apu');
+        if (!aircraft)
+            throw new common_1.HttpException('Aircraft not found', common_1.HttpStatus.BAD_REQUEST);
+        aircraft.limits.push(limit);
+        await aircraft.save();
+        await this.limitModel.findByIdAndRemove(limit._id);
+        return aircraft;
+    }
+    async delLimit(deleteLimitDto) {
+        const aircraft = await this.aircraftModel.findOne({ msn: deleteLimitDto.msn });
+        if (!aircraft)
+            throw new common_1.HttpException('Aircraft not found', common_1.HttpStatus.BAD_REQUEST);
+        const index = aircraft.limits.findIndex((limit) => limit._id.toString() == deleteLimitDto.limitId);
+        if (index < 0)
+            throw new common_1.HttpException('Limit has already deleted', common_1.HttpStatus.BAD_REQUEST);
+        aircraft.limits.splice(index, 1);
+        await aircraft.save();
+        return deleteLimitDto.limitId;
+    }
+    async updateLimit(deleteLimitDto) {
+        const limit = await this.limitModel.updateOne({ _id: deleteLimitDto.limitId }, { dependence: "fc" });
+        if (!limit)
+            throw new common_1.HttpException('Limit not found', common_1.HttpStatus.BAD_REQUEST);
+        const aircraft = await this.aircraftModel.findOne({ msn: deleteLimitDto.msn }).populate('limits');
+        return limit;
+    }
+    async installGear(installDataDto) {
+        const gear = await this.gearModel.findOne({ sn: installDataDto.gear });
+        if (!gear)
+            throw new common_1.HttpException('Gear is not found', common_1.HttpStatus.BAD_REQUEST);
+        const aircraft = await this.aircraftModel.findOne({ msn: installDataDto.aircraft });
+        if (!aircraft)
+            throw new common_1.HttpException('Aircraft not found', common_1.HttpStatus.BAD_REQUEST);
+        const installedGear = aircraft.lgs.find((gear) => gear.sn === installDataDto.gear);
+        if (installedGear)
+            throw new common_1.HttpException('Gear has already installed', common_1.HttpStatus.BAD_REQUEST);
+        const isEmptyGearPos = aircraft.lgs.find((gear) => gear.pos === installDataDto.position);
+        if (isEmptyGearPos)
+            throw new common_1.HttpException(`Gear has already installed on ${installDataDto.position} position`, common_1.HttpStatus.BAD_REQUEST);
+        gear.gearHistory.push(installDataDto);
+        gear.pos = installDataDto.position;
+        await gear.save();
+        aircraft.lgs.push(gear);
+        await aircraft.save();
+        return gear;
+    }
+    async removeGear(removalDataDto) {
+        const gear = await this.gearModel.findOne({ sn: removalDataDto.gear });
+        if (!gear)
+            throw new common_1.HttpException('Gear not found', common_1.HttpStatus.BAD_REQUEST);
+        const aircraft = await this.aircraftModel.findOne({ msn: removalDataDto.aircraft });
+        if (!aircraft)
+            throw new common_1.HttpException('Aircraft not found', common_1.HttpStatus.BAD_REQUEST);
+        gear.gearHistory.push(removalDataDto);
+        await gear.save();
+        const index = aircraft.lgs.findIndex((g) => g._id.toString() === gear._id.toString());
+        if (index < 0)
+            throw new common_1.HttpException('Gear has already removed', common_1.HttpStatus.BAD_REQUEST);
+        aircraft.lgs.splice(index, 1);
+        await aircraft.save();
+        return gear;
     }
     async addEcmData(addEcmDataDto) {
         const parseRecord = (line) => {
