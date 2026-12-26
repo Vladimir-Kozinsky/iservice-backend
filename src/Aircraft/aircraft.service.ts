@@ -337,8 +337,6 @@ export class AircraftService {
             engine1 = eng2;
         }
 
-
-
         const ecm1 = engine1.ecm
         if (!ecm1.length) throw new HttpException('ECM Data ENG1 not found', HttpStatus.BAD_REQUEST);
         const ecm2 = engine2.ecm
@@ -346,12 +344,13 @@ export class AircraftService {
 
         if (!getEcmDataDto.from || !getEcmDataDto.to) {
 
+
+
             const filteredEcm1 = ecm1.filter((leg: Ecm) => {
                 const from = new Date();
                 from.setDate(from.getDate() - getEcmDataDto.range);
                 const to = new Date();
                 const legDate = new Date(leg.DATE)
-
 
                 return (legDate > from || legDate.getTime() === from.getTime())
                     && (legDate < to || legDate.getTime() === to.getTime())
