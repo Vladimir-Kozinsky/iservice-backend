@@ -35,6 +35,11 @@ __decorate([
     __metadata("design:type", String)
 ], Leg.prototype, "apu", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({ example: '000045', description: 'ATL page number' }),
+    (0, mongoose_1.Prop)({ required: true }),
+    __metadata("design:type", String)
+], Leg.prototype, "logNumber", void 0);
+__decorate([
     (0, swagger_1.ApiProperty)({ example: '2024-01-30', description: 'Depature date' }),
     (0, mongoose_1.Prop)({ required: true }),
     __metadata("design:type", String)
@@ -100,6 +105,5 @@ Leg = __decorate([
 exports.Leg = Leg;
 exports.LegSchema = mongoose_1.SchemaFactory.createForClass(Leg);
 exports.LegSchema.method('reculcFhFc', function () {
-    console.log(this.legs);
 });
 //# sourceMappingURL=leg.schema.js.map

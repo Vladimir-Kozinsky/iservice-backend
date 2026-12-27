@@ -1,3 +1,4 @@
+/// <reference types="node" />
 /// <reference types="mongoose/types/aggregate" />
 /// <reference types="mongoose/types/callback" />
 /// <reference types="mongoose/types/collection" />
@@ -22,6 +23,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+import { ConfigService } from '@nestjs/config';
 import { Model, Types } from 'mongoose';
 import { CreateLegDto } from 'src/dto/leg/create-leg.dto';
 import { GetLegsDto } from 'src/dto/leg/get-legs.dto';
@@ -35,7 +37,11 @@ export declare class LegService {
     private readonly aircraftModel;
     private readonly engineModel;
     private readonly gearModel;
-    constructor(legModel: Model<Leg>, aircraftModel: Model<Aircraft>, engineModel: Model<Engine>, gearModel: Model<Gear>);
+    private readonly configService;
+    private readonly logger;
+    private readonly client;
+    private readonly modelId;
+    constructor(legModel: Model<Leg>, aircraftModel: Model<Aircraft>, engineModel: Model<Engine>, gearModel: Model<Gear>, configService: ConfigService);
     getLegs(getLegsDto: GetLegsDto): Promise<{
         totalPages: number;
         currentPage: number;
@@ -43,13 +49,76 @@ export declare class LegService {
     }>;
     getLastTenLegs(aircraftMsn: string): Promise<Leg[]>;
     getPrintLegs(getPrintLegsDto: GetPrintLegsDto): Promise<Leg[]>;
-    createLeg(createLegDto: CreateLegDto): Promise<import("mongoose").Document<unknown, {}, Aircraft> & Omit<Aircraft & Required<{
+    createLeg(createLegDto: CreateLegDto): Promise<import("mongoose").Document<unknown, {}, Aircraft> & Aircraft & Required<{
         _id: Types.ObjectId;
-    }>, never>>;
+    }>>;
     deleteLeg(deleteLegDto: Leg): Promise<Types.ObjectId>;
     private sortLegs;
     private reculcFhFc;
     private reculcLegsFhFc;
     private reculcEngineLLP;
     private reculcGearLLP;
+    recognize(file: Buffer): Promise<{
+        type: {
+            value: any;
+            confidence: any;
+        };
+        regNumber: {
+            value: any;
+            confidence: any;
+        };
+        logNumber: {
+            value: any;
+            confidence: any;
+        };
+        depDate: {
+            value: any;
+            confidence: any;
+        };
+        flightNumber: {
+            value: any;
+            confidence: any;
+        };
+        from: {
+            value: any;
+            confidence: any;
+        };
+        to: {
+            value: any;
+            confidence: any;
+        };
+        blockOff: {
+            value: string;
+            rawValue: any;
+            requiresReview: boolean;
+            confidence: any;
+        };
+        takeOff: {
+            value: string;
+            rawValue: any;
+            requiresReview: boolean;
+            confidence: any;
+        };
+        landing: {
+            value: string;
+            rawValue: any;
+            requiresReview: boolean;
+            confidence: any;
+        };
+        blockOn: {
+            value: string;
+            rawValue: any;
+            requiresReview: boolean;
+            confidence: any;
+        };
+        oilLeft: {
+            value: any;
+            confidence: any;
+        };
+        oilRight: {
+            value: any;
+            confidence: any;
+        };
+    }>;
+    private normalizeTime;
 }

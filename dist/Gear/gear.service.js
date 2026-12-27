@@ -36,7 +36,6 @@ let GearService = class GearService {
         return gears;
     }
     async getGear(getGearDto) {
-        console.log(getGearDto);
         const gear = await this.gearModel.findById(getGearDto.id);
         if (!gear)
             throw new common_1.HttpException('Gear not found', common_1.HttpStatus.BAD_REQUEST);

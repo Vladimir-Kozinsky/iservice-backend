@@ -32,25 +32,25 @@ import { GetPrintToolsDto } from 'src/dto/tool/print-tools.dto';
 export declare class ToolController {
     private readonly toolService;
     constructor(toolService: ToolService);
-    create(createUnitDto: CreateToolDto): Promise<import("mongoose").Document<unknown, {}, Tool> & Omit<Tool & Required<{
+    create(createUnitDto: CreateToolDto): Promise<import("mongoose").Document<unknown, {}, Tool> & Tool & Required<{
         _id: import("mongoose").Types.ObjectId;
-    }>, never>>;
-    edit(editUnitDto: ChangeToolDto): Promise<import("mongoose").Document<unknown, {}, Tool> & Omit<Tool & Required<{
+    }>>;
+    edit(editUnitDto: ChangeToolDto): Promise<import("mongoose").Document<unknown, {}, Tool> & Tool & Required<{
         _id: import("mongoose").Types.ObjectId;
-    }>, never>>;
+    }>>;
     delete(deleteUnitDto: {
         id: string;
-    }): Promise<import("mongoose").Document<unknown, {}, Tool> & Omit<Tool & Required<{
+    }): Promise<import("mongoose").ModifyResult<import("mongoose").Document<unknown, {}, Tool> & Tool & Required<{
         _id: import("mongoose").Types.ObjectId;
-    }>, never>>;
+    }>>>;
     units(getUnitsDto: GetToolsDto): Promise<{
         totalPages: number;
         currentPage: number;
-        tools: (import("mongoose").Document<unknown, {}, Tool> & Omit<Tool & Required<{
+        tools: (import("mongoose").Document<unknown, {}, Tool> & Tool & Required<{
             _id: import("mongoose").Types.ObjectId;
-        }>, never>)[];
+        }>)[];
     }>;
-    print(getPrintUnitsDto: GetPrintToolsDto): Promise<(import("mongoose").Document<unknown, {}, Tool> & Omit<Tool & Required<{
+    print(getPrintUnitsDto: GetPrintToolsDto): Promise<(import("mongoose").Document<unknown, {}, Tool> & Tool & Required<{
         _id: import("mongoose").Types.ObjectId;
-    }>, never>)[]>;
+    }>)[]>;
 }

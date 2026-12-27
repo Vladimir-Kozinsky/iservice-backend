@@ -22,8 +22,8 @@ export declare class Gear {
     legs: Leg[];
     limits: GearLimit[];
 }
-export declare const GearSchema: mongoose.Schema<Gear, mongoose.Model<Gear, any, any, any, mongoose.Document<unknown, any, Gear> & Omit<Gear & Required<{
+export declare const GearSchema: mongoose.Schema<Gear, mongoose.Model<Gear, any, any, any, mongoose.Document<unknown, any, Gear> & Gear & Required<{
     _id: Types.ObjectId;
-}>, never>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Gear, mongoose.Document<unknown, {}, mongoose.FlatRecord<Gear>> & Omit<mongoose.FlatRecord<Gear> & Required<{
+}>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Gear, mongoose.Document<unknown, {}, mongoose.FlatRecord<Gear>> & mongoose.FlatRecord<Gear> & Required<{
     _id: Types.ObjectId;
-}>, never>>;
+}>>;

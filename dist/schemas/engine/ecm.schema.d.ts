@@ -49,8 +49,8 @@ export declare class Ecm {
     CORE_VIB_REAR: number;
     THROTTLE_LEVER_ANGLE: number;
 }
-export declare const EcmSchema: import("mongoose").Schema<Ecm, import("mongoose").Model<Ecm, any, any, any, import("mongoose").Document<unknown, any, Ecm> & Omit<Ecm & Required<{
+export declare const EcmSchema: import("mongoose").Schema<Ecm, import("mongoose").Model<Ecm, any, any, any, import("mongoose").Document<unknown, any, Ecm> & Ecm & Required<{
     _id: Types.ObjectId;
-}>, never>, any>, {}, {}, {}, {}, import("mongoose").DefaultSchemaOptions, Ecm, import("mongoose").Document<unknown, {}, import("mongoose").FlatRecord<Ecm>> & Omit<import("mongoose").FlatRecord<Ecm> & Required<{
+}>, any>, {}, {}, {}, {}, import("mongoose").DefaultSchemaOptions, Ecm, import("mongoose").Document<unknown, {}, import("mongoose").FlatRecord<Ecm>> & import("mongoose").FlatRecord<Ecm> & Required<{
     _id: Types.ObjectId;
-}>, never>>;
+}>>;

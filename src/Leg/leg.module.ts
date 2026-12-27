@@ -6,6 +6,7 @@ import { Leg, LegSchema } from 'src/schemas/leg/leg.schema';
 import { Aircraft, AircraftSchema } from 'src/schemas/aircraft/aircraft.schema';
 import { Engine, EngineSchema } from 'src/schemas/engine/engine.schema';
 import { Gear, GearSchema } from 'src/schemas/gear/gear.schema';
+import { ConfigModule } from '@nestjs/config';
 
 @Module({
   imports: [
@@ -24,7 +25,8 @@ import { Gear, GearSchema } from 'src/schemas/gear/gear.schema';
     MongooseModule.forFeature([{
       name: Gear.name,
       schema: GearSchema
-    }])
+    }]),
+      ConfigModule,
   ],
   controllers: [LegController],
   providers: [LegService]

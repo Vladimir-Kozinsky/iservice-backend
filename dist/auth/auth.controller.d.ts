@@ -48,7 +48,7 @@ export declare class AuthController {
         accessToken: string;
         refreshToken: string;
     }>;
-    getUsers(): Promise<(import("mongoose").Document<unknown, {}, User> & Omit<User & Required<{
+    getUsers(): Promise<(import("mongoose").Document<unknown, {}, User> & User & Required<{
         _id: import("mongoose").Types.ObjectId;
-    }>, never>)[]>;
+    }>)[]>;
 }

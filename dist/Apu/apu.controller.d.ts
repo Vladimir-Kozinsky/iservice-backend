@@ -32,14 +32,14 @@ import { DeleteLimitDto } from 'src/dto/delete-limit.dto';
 export declare class ApuController {
     private readonly apuService;
     constructor(apuService: ApuService);
-    add(createApuDto: CreateApuDto): Promise<import("mongoose").Document<unknown, {}, Apu> & Omit<Apu & Required<{
+    add(createApuDto: CreateApuDto): Promise<import("mongoose").Document<unknown, {}, Apu> & Apu & Required<{
         _id: import("mongoose").Types.ObjectId;
-    }>, never>>;
-    getApus(): Promise<(import("mongoose").Document<unknown, {}, Apu> & Omit<Apu & Required<{
+    }>>;
+    getApus(): Promise<(import("mongoose").Document<unknown, {}, Apu> & Apu & Required<{
         _id: import("mongoose").Types.ObjectId;
-    }>, never>)[]>;
-    addLimit(createLimitDto: CreateLimitDto): Promise<import("mongoose").Document<unknown, {}, Limit> & Omit<Limit & Required<{
+    }>)[]>;
+    addLimit(createLimitDto: CreateLimitDto): Promise<import("mongoose").Document<unknown, {}, Limit> & Limit & Required<{
         _id: import("mongoose").Types.ObjectId;
-    }>, never>>;
+    }>>;
     delLimit(deleteLimitDto: DeleteLimitDto): Promise<string>;
 }

@@ -38,6 +38,7 @@ export declare class Leg {
         }
     ];
     apu: string;
+    logNumber: string;
     depDate: string;
     flightNumber: string;
     from: string;
@@ -51,8 +52,8 @@ export declare class Leg {
     fh: string;
     fc: string;
 }
-export declare const LegSchema: import("mongoose").Schema<Leg, import("mongoose").Model<Leg, any, any, any, import("mongoose").Document<unknown, any, Leg> & Omit<Leg & Required<{
+export declare const LegSchema: import("mongoose").Schema<Leg, import("mongoose").Model<Leg, any, any, any, import("mongoose").Document<unknown, any, Leg> & Leg & Required<{
     _id: Types.ObjectId;
-}>, never>, any>, {}, {}, {}, {}, import("mongoose").DefaultSchemaOptions, Leg, import("mongoose").Document<unknown, {}, import("mongoose").FlatRecord<Leg>> & Omit<import("mongoose").FlatRecord<Leg> & Required<{
+}>, any>, {}, {}, {}, {}, import("mongoose").DefaultSchemaOptions, Leg, import("mongoose").Document<unknown, {}, import("mongoose").FlatRecord<Leg>> & import("mongoose").FlatRecord<Leg> & Required<{
     _id: Types.ObjectId;
-}>, never>>;
+}>>;

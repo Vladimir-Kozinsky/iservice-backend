@@ -81,7 +81,6 @@ export class EngineService {
         const engines = await this.engineModel.find();
         if (!engines.length) throw new HttpException('Engines not found', HttpStatus.BAD_REQUEST);
 
-        console.log(updatedEngine);
         return engines;
     }
 

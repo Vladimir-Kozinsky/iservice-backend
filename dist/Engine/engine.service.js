@@ -84,7 +84,6 @@ let EngineService = class EngineService {
         const engines = await this.engineModel.find();
         if (!engines.length)
             throw new common_1.HttpException('Engines not found', common_1.HttpStatus.BAD_REQUEST);
-        console.log(updatedEngine);
         return engines;
     }
     reculcEngineLLP(engine) {

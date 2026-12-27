@@ -37,8 +37,8 @@ export declare class Tool {
     calibration: string;
     remarks: string;
 }
-export declare const ToolSchema: import("mongoose").Schema<Tool, import("mongoose").Model<Tool, any, any, any, import("mongoose").Document<unknown, any, Tool> & Omit<Tool & Required<{
+export declare const ToolSchema: import("mongoose").Schema<Tool, import("mongoose").Model<Tool, any, any, any, import("mongoose").Document<unknown, any, Tool> & Tool & Required<{
     _id: Types.ObjectId;
-}>, never>, any>, {}, {}, {}, {}, import("mongoose").DefaultSchemaOptions, Tool, import("mongoose").Document<unknown, {}, import("mongoose").FlatRecord<Tool>> & Omit<import("mongoose").FlatRecord<Tool> & Required<{
+}>, any>, {}, {}, {}, {}, import("mongoose").DefaultSchemaOptions, Tool, import("mongoose").Document<unknown, {}, import("mongoose").FlatRecord<Tool>> & import("mongoose").FlatRecord<Tool> & Required<{
     _id: Types.ObjectId;
-}>, never>>;
+}>>;

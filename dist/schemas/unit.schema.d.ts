@@ -52,8 +52,8 @@ export declare class Unit {
         }
     ];
 }
-export declare const UnitSchema: import("mongoose").Schema<Unit, import("mongoose").Model<Unit, any, any, any, import("mongoose").Document<unknown, any, Unit> & Omit<Unit & Required<{
+export declare const UnitSchema: import("mongoose").Schema<Unit, import("mongoose").Model<Unit, any, any, any, import("mongoose").Document<unknown, any, Unit> & Unit & Required<{
     _id: Types.ObjectId;
-}>, never>, any>, {}, {}, {}, {}, import("mongoose").DefaultSchemaOptions, Unit, import("mongoose").Document<unknown, {}, import("mongoose").FlatRecord<Unit>> & Omit<import("mongoose").FlatRecord<Unit> & Required<{
+}>, any>, {}, {}, {}, {}, import("mongoose").DefaultSchemaOptions, Unit, import("mongoose").Document<unknown, {}, import("mongoose").FlatRecord<Unit>> & import("mongoose").FlatRecord<Unit> & Required<{
     _id: Types.ObjectId;
-}>, never>>;
+}>>;

@@ -41,8 +41,8 @@ export declare class GearLimit {
     tsnLim: string;
     csnLim: string;
 }
-export declare const GearLimitSchema: import("mongoose").Schema<GearLimit, import("mongoose").Model<GearLimit, any, any, any, import("mongoose").Document<unknown, any, GearLimit> & Omit<GearLimit & Required<{
+export declare const GearLimitSchema: import("mongoose").Schema<GearLimit, import("mongoose").Model<GearLimit, any, any, any, import("mongoose").Document<unknown, any, GearLimit> & GearLimit & Required<{
     _id: Types.ObjectId;
-}>, never>, any>, {}, {}, {}, {}, import("mongoose").DefaultSchemaOptions, GearLimit, import("mongoose").Document<unknown, {}, import("mongoose").FlatRecord<GearLimit>> & Omit<import("mongoose").FlatRecord<GearLimit> & Required<{
+}>, any>, {}, {}, {}, {}, import("mongoose").DefaultSchemaOptions, GearLimit, import("mongoose").Document<unknown, {}, import("mongoose").FlatRecord<GearLimit>> & import("mongoose").FlatRecord<GearLimit> & Required<{
     _id: Types.ObjectId;
-}>, never>>;
+}>>;

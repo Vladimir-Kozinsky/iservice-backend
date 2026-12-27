@@ -30,8 +30,8 @@ export declare class Aircraft {
     lgs: Gear[];
     legs: Leg[];
 }
-export declare const AircraftSchema: mongoose.Schema<Aircraft, mongoose.Model<Aircraft, any, any, any, mongoose.Document<unknown, any, Aircraft> & Omit<Aircraft & Required<{
+export declare const AircraftSchema: mongoose.Schema<Aircraft, mongoose.Model<Aircraft, any, any, any, mongoose.Document<unknown, any, Aircraft> & Aircraft & Required<{
     _id: Types.ObjectId;
-}>, never>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Aircraft, mongoose.Document<unknown, {}, mongoose.FlatRecord<Aircraft>> & Omit<mongoose.FlatRecord<Aircraft> & Required<{
+}>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Aircraft, mongoose.Document<unknown, {}, mongoose.FlatRecord<Aircraft>> & mongoose.FlatRecord<Aircraft> & Required<{
     _id: Types.ObjectId;
-}>, never>>;
+}>>;

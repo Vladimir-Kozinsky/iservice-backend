@@ -42,8 +42,8 @@ export declare class Cfm56Limit {
     csnLimB: string;
     csnLimC: string;
 }
-export declare const Cfm56LimitSchema: import("mongoose").Schema<Cfm56Limit, import("mongoose").Model<Cfm56Limit, any, any, any, import("mongoose").Document<unknown, any, Cfm56Limit> & Omit<Cfm56Limit & Required<{
+export declare const Cfm56LimitSchema: import("mongoose").Schema<Cfm56Limit, import("mongoose").Model<Cfm56Limit, any, any, any, import("mongoose").Document<unknown, any, Cfm56Limit> & Cfm56Limit & Required<{
     _id: Types.ObjectId;
-}>, never>, any>, {}, {}, {}, {}, import("mongoose").DefaultSchemaOptions, Cfm56Limit, import("mongoose").Document<unknown, {}, import("mongoose").FlatRecord<Cfm56Limit>> & Omit<import("mongoose").FlatRecord<Cfm56Limit> & Required<{
+}>, any>, {}, {}, {}, {}, import("mongoose").DefaultSchemaOptions, Cfm56Limit, import("mongoose").Document<unknown, {}, import("mongoose").FlatRecord<Cfm56Limit>> & import("mongoose").FlatRecord<Cfm56Limit> & Required<{
     _id: Types.ObjectId;
-}>, never>>;
+}>>;

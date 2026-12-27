@@ -1,4 +1,4 @@
-import { Controller, HttpCode, Get, Post, Body, Param, Req, Query } from '@nestjs/common';
+import { Controller, HttpCode, Get, Post, Body, Param, Req, Query, UseInterceptors, UploadedFile, BadRequestException } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { LegService } from './leg.service';
 import { CreateLegDto } from 'src/dto/leg/create-leg.dto';
@@ -8,6 +8,8 @@ import { ResponseLegsDto } from 'src/dto/leg/response-legs.dto';
 import { GetPrintLegsDto } from 'src/dto/leg/get-print-legs.dto';
 import { DeleteLegDto } from 'src/dto/leg/delete-leg.dto';
 import { Leg } from 'src/schemas/leg/leg.schema';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { memoryStorage } from 'multer'
 
 @ApiTags('Leg')
 @Controller('leg')
@@ -46,12 +48,32 @@ export class LegController {
         return await this.legService.createLeg(createLegDto);
     }
 
-    
+
     @ApiOperation({ summary: 'Delete leg' })
     @ApiResponse({ status: 201, type: Types.ObjectId })
     @Post('/delete')
     @HttpCode(201)
     async deleteLeg(@Body() deleteLegDto: Leg) {
         return await this.legService.deleteLeg(deleteLegDto);
+    }
+    @ApiOperation({ summary: 'Recognize file' })
+    @ApiResponse({ status: 201, type: Leg })
+    @Post('recognize')
+    @UseInterceptors(
+        FileInterceptor('file', {
+            storage: memoryStorage(),
+            limits: {
+                fileSize: 4 * 1024 * 1024,
+            },
+        }),
+    )
+    async recognize(
+        @UploadedFile() file: Express.Multer.File,
+    ) {
+        if (!file?.buffer) {
+            throw new BadRequestException('Image required');
+        }
+
+        return await this.legService.recognize(file.buffer,);
     }
 }

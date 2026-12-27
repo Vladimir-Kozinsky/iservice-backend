@@ -34,8 +34,8 @@ export declare class Limit {
     tsnAtNextInsp: string;
     csnAtNextInsp: string;
 }
-export declare const LimitSchema: import("mongoose").Schema<Limit, import("mongoose").Model<Limit, any, any, any, import("mongoose").Document<unknown, any, Limit> & Omit<Limit & Required<{
+export declare const LimitSchema: import("mongoose").Schema<Limit, import("mongoose").Model<Limit, any, any, any, import("mongoose").Document<unknown, any, Limit> & Limit & Required<{
     _id: Types.ObjectId;
-}>, never>, any>, {}, {}, {}, {}, import("mongoose").DefaultSchemaOptions, Limit, import("mongoose").Document<unknown, {}, import("mongoose").FlatRecord<Limit>> & Omit<import("mongoose").FlatRecord<Limit> & Required<{
+}>, any>, {}, {}, {}, {}, import("mongoose").DefaultSchemaOptions, Limit, import("mongoose").Document<unknown, {}, import("mongoose").FlatRecord<Limit>> & import("mongoose").FlatRecord<Limit> & Required<{
     _id: Types.ObjectId;
-}>, never>>;
+}>>;

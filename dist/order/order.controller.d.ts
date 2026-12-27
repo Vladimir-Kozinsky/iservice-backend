@@ -36,32 +36,32 @@ import { trackingNumberDto } from 'src/dto/order/tracking-number.dto';
 export declare class OrderController {
     private readonly orderService;
     constructor(orderService: OrderService);
-    create(createOrderDto: CreateOrderDto): Promise<import("mongoose").Document<unknown, {}, Order> & Omit<Order & Required<{
+    create(createOrderDto: CreateOrderDto): Promise<import("mongoose").Document<unknown, {}, Order> & Order & Required<{
         _id: import("mongoose").Types.ObjectId;
-    }>, never>>;
+    }>>;
     requests(getOrdersDto: GetOrdersDto): Promise<{
         totalPages: number;
         currentPage: number;
-        orders: (import("mongoose").Document<unknown, {}, Order> & Omit<Order & Required<{
+        orders: (import("mongoose").Document<unknown, {}, Order> & Order & Required<{
             _id: import("mongoose").Types.ObjectId;
-        }>, never>)[];
+        }>)[];
     }>;
-    approve(approveOrderDto: ApproveOrderDto): Promise<import("mongoose").Document<unknown, {}, Order> & Omit<Order & Required<{
+    approve(approveOrderDto: ApproveOrderDto): Promise<import("mongoose").Document<unknown, {}, Order> & Order & Required<{
         _id: import("mongoose").Types.ObjectId;
-    }>, never>>;
-    accept(acceptOrderDto: AcceptOrderDto): Promise<import("mongoose").Document<unknown, {}, Order> & Omit<Order & Required<{
+    }>>;
+    accept(acceptOrderDto: AcceptOrderDto): Promise<import("mongoose").Document<unknown, {}, Order> & Order & Required<{
         _id: import("mongoose").Types.ObjectId;
-    }>, never>>;
-    cancel(cancelOrderDto: CancelOrderDto): Promise<import("mongoose").Document<unknown, {}, Order> & Omit<Order & Required<{
+    }>>;
+    cancel(cancelOrderDto: CancelOrderDto): Promise<import("mongoose").Document<unknown, {}, Order> & Order & Required<{
         _id: import("mongoose").Types.ObjectId;
-    }>, never>>;
-    updateOrderStatus(updateOrderStatusDto: updateOrderStatusDto): Promise<import("mongoose").Document<unknown, {}, Order> & Omit<Order & Required<{
+    }>>;
+    updateOrderStatus(updateOrderStatusDto: updateOrderStatusDto): Promise<import("mongoose").Document<unknown, {}, Order> & Order & Required<{
         _id: import("mongoose").Types.ObjectId;
-    }>, never>>;
-    print(getPrintOrdersDto: GetPrintOrdersDto): Promise<(import("mongoose").Document<unknown, {}, Order> & Omit<Order & Required<{
+    }>>;
+    print(getPrintOrdersDto: GetPrintOrdersDto): Promise<(import("mongoose").Document<unknown, {}, Order> & Order & Required<{
         _id: import("mongoose").Types.ObjectId;
-    }>, never>)[]>;
-    trackPackage(trackingNumberDto: trackingNumberDto): Promise<import("mongoose").Document<unknown, {}, Order> & Omit<Order & Required<{
+    }>)[]>;
+    trackPackage(trackingNumberDto: trackingNumberDto): Promise<import("mongoose").Document<unknown, {}, Order> & Order & Required<{
         _id: import("mongoose").Types.ObjectId;
-    }>, never>>;
+    }>>;
 }

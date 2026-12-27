@@ -1,4 +1,6 @@
-import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
+import DocumentIntelligence, { getLongRunningPoller, isUnexpected } from '@azure-rest/ai-document-intelligence';
+import { Injectable, HttpException, HttpStatus, Logger, InternalServerErrorException } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { CreateLegDto } from 'src/dto/leg/create-leg.dto';
@@ -11,18 +13,46 @@ import { Gear } from 'src/schemas/gear/gear.schema';
 import { GearLimit } from 'src/schemas/gear/gearLimit.schema';
 import { Leg } from 'src/schemas/leg/leg.schema';
 
+
 @Injectable()
 export class LegService {
+    private readonly logger = new Logger(LegService.name);
+
+    private readonly client: ReturnType<
+        typeof DocumentIntelligence
+    >;
+
+    private readonly modelId: string;
+
     constructor(
         @InjectModel(Leg.name)
         private readonly legModel: Model<Leg>,
+
         @InjectModel(Aircraft.name)
         private readonly aircraftModel: Model<Aircraft>,
+
         @InjectModel(Engine.name)
         private readonly engineModel: Model<Engine>,
+
         @InjectModel(Gear.name)
         private readonly gearModel: Model<Gear>,
-    ) { }
+
+        private readonly configService: ConfigService,
+    ) {
+        const endpoint = this.configService.getOrThrow<string>(
+            'AZURE_DOCUMENT_ENDPOINT',
+        );
+
+        const key = this.configService.getOrThrow<string>(
+            'AZURE_DOCUMENT_KEY',
+        );
+
+        this.modelId = this.configService.getOrThrow<string>(
+            'AZURE_DOCUMENT_MODEL_ID',
+        );
+
+        this.client = DocumentIntelligence(endpoint, { key });
+    }
 
     async getLegs(getLegsDto: GetLegsDto) {
         const pageLegs = 10;
@@ -329,5 +359,117 @@ export class LegService {
             return limit;
         }) as [GearLimit]
         return updatedLimits;
+    }
+
+    async recognize(file: Buffer) {
+
+        try {
+            const initialResponse = await this.client
+                .path(
+                    '/documentModels/{modelId}:analyze',
+                    this.modelId,
+                )
+                .post({
+                    contentType: 'application/json',
+                    body: {
+                        base64Source: file.toString('base64'),
+                    },
+                });
+
+            if (isUnexpected(initialResponse)) {
+                this.logger.error(
+                    'Azure Document Intelligence returned an error',
+                );
+
+                throw new InternalServerErrorException(
+                    'Document recognition failed',
+                );
+            }
+
+            const poller = getLongRunningPoller(
+                this.client,
+                initialResponse,
+            );
+
+            const result = await poller.pollUntilDone();
+
+            const response = result.body as any;
+
+            const fields =
+                response.analyzeResult?.documents?.[0]?.fields;
+
+            if (!fields) {
+                throw new InternalServerErrorException(
+                    'No recognized fields found',
+                );
+            }
+
+            const getField = (name: string) => {
+                const field = fields[name];
+
+                return {
+                    value: field?.content ?? null,
+                    confidence: field?.confidence ?? null,
+                };
+            };
+
+            const getTimeField = (name: string) => {
+                const field = getField(name);
+
+                return {
+                    ...field,
+                    value: this.normalizeTime(field.value),
+                    rawValue: field.value,
+                    requiresReview:
+                        this.normalizeTime(field.value) === null ||
+                        field.confidence === null ||
+                        field.confidence < 0.95,
+                };
+            };
+
+            return {
+                type: getField('type'),
+                regNumber: getField('regNum'),
+                logNumber: getField('logNum'),
+                depDate: getField('depDate'),
+                flightNumber: getField('flightNumber'),
+                from: getField('from'),
+                to: getField('to'),
+                blockOff: getTimeField('blockOff'),
+                takeOff: getTimeField('takeOff'),
+                landing: getTimeField('landing'),
+                blockOn: getTimeField('blockOn'),
+                oilLeft: getField('oilLeft'),
+                oilRight: getField('oilRight'),
+            };
+        } catch (error) {
+            this.logger.error(
+                'Azure recognition error',
+                error instanceof Error
+                    ? error.stack
+                    : String(error),
+            );
+
+            throw new InternalServerErrorException(
+                'Failed to recognize aircraft logbook',
+            );
+        }
+    }
+
+    private normalizeTime(value: string | null): string | null {
+        if (!value) return null;
+
+        const cleaned = value
+            .trim()
+            .replace(/\s*[.,:]\s*/g, ':')
+            .replace(/\s+/g, ':');
+
+        const match = cleaned.match(
+            /^([01]?\d|2[0-3]):([0-5]\d)$/,
+        );
+
+        if (!match) return null;
+
+        return `${match[1].padStart(2, '0')}:${match[2]}`;
     }
 }

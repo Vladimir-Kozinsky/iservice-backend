@@ -35,37 +35,37 @@ export declare class UnitService {
     private readonly httpService;
     private readonly unitModel;
     constructor(httpService: HttpService, unitModel: Model<Unit>);
-    createUnit(createUnitDto: CreateUnitDto): Promise<import("mongoose").Document<unknown, {}, Unit> & Omit<Unit & Required<{
+    createUnit(createUnitDto: CreateUnitDto): Promise<import("mongoose").Document<unknown, {}, Unit> & Unit & Required<{
         _id: import("mongoose").Types.ObjectId;
-    }>, never>>;
-    editUnit(editUnitDto: ChangeUnitDto): Promise<import("mongoose").Document<unknown, {}, Unit> & Omit<Unit & Required<{
+    }>>;
+    editUnit(editUnitDto: ChangeUnitDto): Promise<import("mongoose").Document<unknown, {}, Unit> & Unit & Required<{
         _id: import("mongoose").Types.ObjectId;
-    }>, never>>;
+    }>>;
     deleteUnit(deleteUnitDto: {
         id: string;
-    }): Promise<import("mongoose").Document<unknown, {}, Unit> & Omit<Unit & Required<{
+    }): Promise<import("mongoose").ModifyResult<import("mongoose").Document<unknown, {}, Unit> & Unit & Required<{
         _id: import("mongoose").Types.ObjectId;
-    }>, never>>;
+    }>>>;
     getUnits(getUnitsDto: GetUnitsDto): Promise<{
         totalPages: number;
         currentPage: number;
-        units: (import("mongoose").Document<unknown, {}, Unit> & Omit<Unit & Required<{
+        units: (import("mongoose").Document<unknown, {}, Unit> & Unit & Required<{
             _id: import("mongoose").Types.ObjectId;
-        }>, never>)[];
+        }>)[];
     }>;
     track(): Promise<any>;
-    getPrintUnits(getPrintUnitsDto: GetPrintUnitsDto): Promise<(import("mongoose").Document<unknown, {}, Unit> & Omit<Unit & Required<{
+    getPrintUnits(getPrintUnitsDto: GetPrintUnitsDto): Promise<(import("mongoose").Document<unknown, {}, Unit> & Unit & Required<{
         _id: import("mongoose").Types.ObjectId;
-    }>, never>)[]>;
-    useUnit(useUnitDto: UseUnitDto): Promise<import("mongoose").Document<unknown, {}, Unit> & Omit<Unit & Required<{
+    }>)[]>;
+    useUnit(useUnitDto: UseUnitDto): Promise<import("mongoose").Document<unknown, {}, Unit> & Unit & Required<{
         _id: import("mongoose").Types.ObjectId;
-    }>, never>>;
+    }>>;
     splitUnit(splitUnitDto: SplitUnitDto): Promise<{
-        updatedUnit: import("mongoose").Document<unknown, {}, Unit> & Omit<Unit & Required<{
+        updatedUnit: import("mongoose").Document<unknown, {}, Unit> & Unit & Required<{
             _id: import("mongoose").Types.ObjectId;
-        }>, never>;
-        newUnit: import("mongoose").Document<unknown, {}, Unit> & Omit<Unit & Required<{
+        }>;
+        newUnit: import("mongoose").Document<unknown, {}, Unit> & Unit & Required<{
             _id: import("mongoose").Types.ObjectId;
-        }>, never>;
+        }>;
     }>;
 }

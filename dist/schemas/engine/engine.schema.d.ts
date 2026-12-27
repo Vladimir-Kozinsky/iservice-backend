@@ -24,8 +24,8 @@ export declare class Engine {
     legs: Leg[];
     ecm: Ecm[];
 }
-export declare const EngineSchema: mongoose.Schema<Engine, mongoose.Model<Engine, any, any, any, mongoose.Document<unknown, any, Engine> & Omit<Engine & Required<{
+export declare const EngineSchema: mongoose.Schema<Engine, mongoose.Model<Engine, any, any, any, mongoose.Document<unknown, any, Engine> & Engine & Required<{
     _id: Types.ObjectId;
-}>, never>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Engine, mongoose.Document<unknown, {}, mongoose.FlatRecord<Engine>> & Omit<mongoose.FlatRecord<Engine> & Required<{
+}>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Engine, mongoose.Document<unknown, {}, mongoose.FlatRecord<Engine>> & mongoose.FlatRecord<Engine> & Required<{
     _id: Types.ObjectId;
-}>, never>>;
+}>>;

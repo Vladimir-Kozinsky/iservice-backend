@@ -36,6 +36,10 @@ export class Leg {
     @Prop({ required: true })
     apu: string;
 
+    @ApiProperty({ example: '000045', description: 'ATL page number' })
+    @Prop({ required: true })
+    logNumber: string;
+
     @ApiProperty({ example: '2024-01-30', description: 'Depature date' })
     @Prop({ required: true })
     depDate: string;
@@ -91,5 +95,5 @@ export const LegSchema = SchemaFactory.createForClass(Leg);
 
 
 LegSchema.method('reculcFhFc', function (){
-    console.log(this.legs)
+   // console.log(this.legs)
 })

@@ -31,18 +31,18 @@ export declare class GearService {
     private readonly gearModel;
     private readonly gearLimitModel;
     constructor(gearModel: Model<Gear>, gearLimitModel: Model<GearLimit>);
-    add(createGearDto: CreateGearDto): Promise<import("mongoose").Document<unknown, {}, Gear> & Omit<Gear & Required<{
+    add(createGearDto: CreateGearDto): Promise<import("mongoose").Document<unknown, {}, Gear> & Gear & Required<{
         _id: Types.ObjectId;
-    }>, never>>;
-    getGears(): Promise<(import("mongoose").Document<unknown, {}, Gear> & Omit<Gear & Required<{
+    }>>;
+    getGears(): Promise<(import("mongoose").Document<unknown, {}, Gear> & Gear & Required<{
         _id: Types.ObjectId;
-    }>, never>)[]>;
+    }>)[]>;
     getGear(getGearDto: {
         id: Types.ObjectId;
-    }): Promise<import("mongoose").Document<unknown, {}, Gear> & Omit<Gear & Required<{
+    }): Promise<import("mongoose").Document<unknown, {}, Gear> & Gear & Required<{
         _id: Types.ObjectId;
-    }>, never>>;
-    addLimit(createGearLimitDto: CreateGearLimitDto): Promise<import("mongoose").Document<unknown, {}, GearLimit> & Omit<GearLimit & Required<{
+    }>>;
+    addLimit(createGearLimitDto: CreateGearLimitDto): Promise<import("mongoose").Document<unknown, {}, GearLimit> & GearLimit & Required<{
         _id: Types.ObjectId;
-    }>, never>>;
+    }>>;
 }

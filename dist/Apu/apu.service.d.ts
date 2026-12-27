@@ -32,14 +32,14 @@ export declare class ApuService {
     private readonly apuModel;
     private readonly limitModel;
     constructor(apuModel: Model<Apu>, limitModel: Model<Limit>);
-    add(createApuDto: CreateApuDto): Promise<import("mongoose").Document<unknown, {}, Apu> & Omit<Apu & Required<{
+    add(createApuDto: CreateApuDto): Promise<import("mongoose").Document<unknown, {}, Apu> & Apu & Required<{
         _id: import("mongoose").Types.ObjectId;
-    }>, never>>;
-    getApus(): Promise<(import("mongoose").Document<unknown, {}, Apu> & Omit<Apu & Required<{
+    }>>;
+    getApus(): Promise<(import("mongoose").Document<unknown, {}, Apu> & Apu & Required<{
         _id: import("mongoose").Types.ObjectId;
-    }>, never>)[]>;
-    addLimit(createLimitDto: CreateLimitDto): Promise<import("mongoose").Document<unknown, {}, Limit> & Omit<Limit & Required<{
+    }>)[]>;
+    addLimit(createLimitDto: CreateLimitDto): Promise<import("mongoose").Document<unknown, {}, Limit> & Limit & Required<{
         _id: import("mongoose").Types.ObjectId;
-    }>, never>>;
+    }>>;
     delLimit(deleteLimitDto: DeleteLimitDto): Promise<string>;
 }

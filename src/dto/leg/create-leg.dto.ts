@@ -27,6 +27,10 @@ export class CreateLegDto {
     @IsNotEmpty()
     readonly apu: string;
 
+    @ApiProperty({ example: '000045', description: 'ATL page number' })
+    @IsNotEmpty()
+    readonly logNumber: string;
+
     @ApiProperty({ example: '2024-01-30', description: 'Depature date' })
     @IsNotEmpty()
     readonly depDate: string;

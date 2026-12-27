@@ -32,20 +32,20 @@ import { CancelRequestDto } from 'src/dto/request/cancel-request.dto';
 export declare class RequestController {
     private readonly requestService;
     constructor(requestService: RequestService);
-    create(createRequestDto: CreateRequestDto): Promise<import("mongoose").Document<unknown, {}, Request> & Omit<Request & Required<{
+    create(createRequestDto: CreateRequestDto): Promise<import("mongoose").Document<unknown, {}, Request> & Request & Required<{
         _id: import("mongoose").Types.ObjectId;
-    }>, never>>;
+    }>>;
     requests(getRequestsDto: GetRequestsDto): Promise<{
         totalPages: number;
         currentPage: number;
-        requests: (import("mongoose").Document<unknown, {}, Request> & Omit<Request & Required<{
+        requests: (import("mongoose").Document<unknown, {}, Request> & Request & Required<{
             _id: import("mongoose").Types.ObjectId;
-        }>, never>)[];
+        }>)[];
     }>;
-    approve(approveRequestsDto: ApproveRequestsDto): Promise<import("mongoose").Document<unknown, {}, Request> & Omit<Request & Required<{
+    approve(approveRequestsDto: ApproveRequestsDto): Promise<import("mongoose").Document<unknown, {}, Request> & Request & Required<{
         _id: import("mongoose").Types.ObjectId;
-    }>, never>>;
-    cancel(cancelRequestDto: CancelRequestDto): Promise<import("mongoose").Document<unknown, {}, Request> & Omit<Request & Required<{
+    }>>;
+    cancel(cancelRequestDto: CancelRequestDto): Promise<import("mongoose").Document<unknown, {}, Request> & Request & Required<{
         _id: import("mongoose").Types.ObjectId;
-    }>, never>>;
+    }>>;
 }

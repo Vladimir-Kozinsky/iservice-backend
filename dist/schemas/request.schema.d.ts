@@ -47,8 +47,8 @@ export declare class Request {
         }
     ];
 }
-export declare const RequestSchema: import("mongoose").Schema<Request, import("mongoose").Model<Request, any, any, any, import("mongoose").Document<unknown, any, Request> & Omit<Request & Required<{
+export declare const RequestSchema: import("mongoose").Schema<Request, import("mongoose").Model<Request, any, any, any, import("mongoose").Document<unknown, any, Request> & Request & Required<{
     _id: Types.ObjectId;
-}>, never>, any>, {}, {}, {}, {}, import("mongoose").DefaultSchemaOptions, Request, import("mongoose").Document<unknown, {}, import("mongoose").FlatRecord<Request>> & Omit<import("mongoose").FlatRecord<Request> & Required<{
+}>, any>, {}, {}, {}, {}, import("mongoose").DefaultSchemaOptions, Request, import("mongoose").Document<unknown, {}, import("mongoose").FlatRecord<Request>> & import("mongoose").FlatRecord<Request> & Required<{
     _id: Types.ObjectId;
-}>, never>>;
+}>>;

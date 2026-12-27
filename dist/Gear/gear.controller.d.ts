@@ -31,18 +31,18 @@ import { CreateGearLimitDto } from 'src/dto/gear/create-gearLimit.dto';
 export declare class GearController {
     private readonly gearService;
     constructor(gearService: GearService);
-    add(CreateGearDto: CreateGearDto): Promise<import("mongoose").Document<unknown, {}, Gear> & Omit<Gear & Required<{
+    add(CreateGearDto: CreateGearDto): Promise<import("mongoose").Document<unknown, {}, Gear> & Gear & Required<{
         _id: Types.ObjectId;
-    }>, never>>;
-    getGears(): Promise<(import("mongoose").Document<unknown, {}, Gear> & Omit<Gear & Required<{
+    }>>;
+    getGears(): Promise<(import("mongoose").Document<unknown, {}, Gear> & Gear & Required<{
         _id: Types.ObjectId;
-    }>, never>)[]>;
+    }>)[]>;
     getInstalledGears(getGearDto: {
         id: Types.ObjectId;
-    }): Promise<import("mongoose").Document<unknown, {}, Gear> & Omit<Gear & Required<{
+    }): Promise<import("mongoose").Document<unknown, {}, Gear> & Gear & Required<{
         _id: Types.ObjectId;
-    }>, never>>;
-    addLimit(createGearLimitDto: CreateGearLimitDto): Promise<import("mongoose").Document<unknown, {}, GearLimit> & Omit<GearLimit & Required<{
+    }>>;
+    addLimit(createGearLimitDto: CreateGearLimitDto): Promise<import("mongoose").Document<unknown, {}, GearLimit> & GearLimit & Required<{
         _id: Types.ObjectId;
-    }>, never>>;
+    }>>;
 }

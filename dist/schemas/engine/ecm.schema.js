@@ -130,6 +130,5 @@ Ecm = __decorate([
 exports.Ecm = Ecm;
 exports.EcmSchema = mongoose_1.SchemaFactory.createForClass(Ecm);
 exports.EcmSchema.method('reculcFhFc', function () {
-    console.log(this.ecm);
 });
 //# sourceMappingURL=ecm.schema.js.map

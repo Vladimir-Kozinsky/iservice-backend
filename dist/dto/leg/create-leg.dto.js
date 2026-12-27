@@ -35,6 +35,11 @@ __decorate([
     __metadata("design:type", String)
 ], CreateLegDto.prototype, "apu", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({ example: '000045', description: 'ATL page number' }),
+    (0, class_validator_1.IsNotEmpty)(),
+    __metadata("design:type", String)
+], CreateLegDto.prototype, "logNumber", void 0);
+__decorate([
     (0, swagger_1.ApiProperty)({ example: '2024-01-30', description: 'Depature date' }),
     (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", String)

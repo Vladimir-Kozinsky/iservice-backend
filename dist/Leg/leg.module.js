@@ -15,6 +15,7 @@ const leg_schema_1 = require("../schemas/leg/leg.schema");
 const aircraft_schema_1 = require("../schemas/aircraft/aircraft.schema");
 const engine_schema_1 = require("../schemas/engine/engine.schema");
 const gear_schema_1 = require("../schemas/gear/gear.schema");
+const config_1 = require("@nestjs/config");
 let LegModule = class LegModule {
 };
 LegModule = __decorate([
@@ -35,7 +36,8 @@ LegModule = __decorate([
             mongoose_1.MongooseModule.forFeature([{
                     name: gear_schema_1.Gear.name,
                     schema: gear_schema_1.GearSchema
-                }])
+                }]),
+            config_1.ConfigModule,
         ],
         controllers: [leg_controller_1.LegController],
         providers: [leg_service_1.LegService]

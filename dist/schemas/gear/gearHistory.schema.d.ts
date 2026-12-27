@@ -36,8 +36,8 @@ export declare class GearHistory {
     gearCsn: string;
     reason: string;
 }
-export declare const GearHistorySchema: import("mongoose").Schema<GearHistory, import("mongoose").Model<GearHistory, any, any, any, import("mongoose").Document<unknown, any, GearHistory> & Omit<GearHistory & {
+export declare const GearHistorySchema: import("mongoose").Schema<GearHistory, import("mongoose").Model<GearHistory, any, any, any, import("mongoose").Document<unknown, any, GearHistory> & GearHistory & {
     _id: Types.ObjectId;
-}, never>, any>, {}, {}, {}, {}, import("mongoose").DefaultSchemaOptions, GearHistory, import("mongoose").Document<unknown, {}, import("mongoose").FlatRecord<GearHistory>> & Omit<import("mongoose").FlatRecord<GearHistory> & {
+}, any>, {}, {}, {}, {}, import("mongoose").DefaultSchemaOptions, GearHistory, import("mongoose").Document<unknown, {}, import("mongoose").FlatRecord<GearHistory>> & import("mongoose").FlatRecord<GearHistory> & {
     _id: Types.ObjectId;
-}, never>>;
+}>;

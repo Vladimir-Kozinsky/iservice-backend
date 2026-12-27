@@ -22,6 +22,8 @@ const get_legs_dto_1 = require("../dto/leg/get-legs.dto");
 const response_legs_dto_1 = require("../dto/leg/response-legs.dto");
 const get_print_legs_dto_1 = require("../dto/leg/get-print-legs.dto");
 const leg_schema_1 = require("../schemas/leg/leg.schema");
+const platform_express_1 = require("@nestjs/platform-express");
+const multer_1 = require("multer");
 let LegController = class LegController {
     constructor(legService) {
         this.legService = legService;
@@ -40,6 +42,12 @@ let LegController = class LegController {
     }
     async deleteLeg(deleteLegDto) {
         return await this.legService.deleteLeg(deleteLegDto);
+    }
+    async recognize(file) {
+        if (!(file === null || file === void 0 ? void 0 : file.buffer)) {
+            throw new common_1.BadRequestException('Image required');
+        }
+        return await this.legService.recognize(file.buffer);
     }
 };
 __decorate([
@@ -92,6 +100,21 @@ __decorate([
     __metadata("design:paramtypes", [leg_schema_1.Leg]),
     __metadata("design:returntype", Promise)
 ], LegController.prototype, "deleteLeg", null);
+__decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Recognize file' }),
+    (0, swagger_1.ApiResponse)({ status: 201, type: leg_schema_1.Leg }),
+    (0, common_1.Post)('recognize'),
+    (0, common_1.UseInterceptors)((0, platform_express_1.FileInterceptor)('file', {
+        storage: (0, multer_1.memoryStorage)(),
+        limits: {
+            fileSize: 4 * 1024 * 1024,
+        },
+    })),
+    __param(0, (0, common_1.UploadedFile)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], LegController.prototype, "recognize", null);
 LegController = __decorate([
     (0, swagger_1.ApiTags)('Leg'),
     (0, common_1.Controller)('leg'),

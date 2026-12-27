@@ -32,27 +32,27 @@ import { DeleteEngineLLPDto } from 'src/dto/engine/delete-engineLLP.dto';
 export declare class EngineController {
     private readonly engineService;
     constructor(engineService: EngineService);
-    add(createUserDto: CreateEngineDto): Promise<import("mongoose").Document<unknown, {}, Engine> & Omit<Engine & Required<{
+    add(createUserDto: CreateEngineDto): Promise<import("mongoose").Document<unknown, {}, Engine> & Engine & Required<{
         _id: Types.ObjectId;
-    }>, never>>;
+    }>>;
     getEngines(): Promise<Engine[]>;
     getInstalledEngines(getEngineDto: {
         id: Types.ObjectId;
-    }): Promise<import("mongoose").Document<unknown, {}, Engine> & Omit<Engine & Required<{
+    }): Promise<import("mongoose").Document<unknown, {}, Engine> & Engine & Required<{
         _id: Types.ObjectId;
-    }>, never>>;
+    }>>;
     getEngine(getEngineByMsnDto: {
         msn: string;
-    }): Promise<import("mongoose").Document<unknown, {}, Engine> & Omit<Engine & Required<{
+    }): Promise<import("mongoose").Document<unknown, {}, Engine> & Engine & Required<{
         _id: Types.ObjectId;
-    }>, never>>;
-    addLimit(createEngineLimitDto: CreateCfm56LimitDto): Promise<import("mongoose").Document<unknown, {}, Cfm56Limit> & Omit<Cfm56Limit & Required<{
+    }>>;
+    addLimit(createEngineLimitDto: CreateCfm56LimitDto): Promise<import("mongoose").Document<unknown, {}, Cfm56Limit> & Cfm56Limit & Required<{
         _id: Types.ObjectId;
-    }>, never>>;
+    }>>;
     delLimit(deleteLimitDto: DeleteEngineLLPDto): Promise<string>;
     reculcEngineLLP(updateLimitsDto: {
         esn: string;
-    }): Promise<(import("mongoose").Document<unknown, {}, Engine> & Omit<Engine & Required<{
+    }): Promise<(import("mongoose").Document<unknown, {}, Engine> & Engine & Required<{
         _id: Types.ObjectId;
-    }>, never>)[]>;
+    }>)[]>;
 }

@@ -36,8 +36,8 @@ export declare class EngineHistory {
     engineCsn: string;
     reason: string;
 }
-export declare const EngineHistorySchema: import("mongoose").Schema<EngineHistory, import("mongoose").Model<EngineHistory, any, any, any, import("mongoose").Document<unknown, any, EngineHistory> & Omit<EngineHistory & {
+export declare const EngineHistorySchema: import("mongoose").Schema<EngineHistory, import("mongoose").Model<EngineHistory, any, any, any, import("mongoose").Document<unknown, any, EngineHistory> & EngineHistory & {
     _id: Types.ObjectId;
-}, never>, any>, {}, {}, {}, {}, import("mongoose").DefaultSchemaOptions, EngineHistory, import("mongoose").Document<unknown, {}, import("mongoose").FlatRecord<EngineHistory>> & Omit<import("mongoose").FlatRecord<EngineHistory> & {
+}, any>, {}, {}, {}, {}, import("mongoose").DefaultSchemaOptions, EngineHistory, import("mongoose").Document<unknown, {}, import("mongoose").FlatRecord<EngineHistory>> & import("mongoose").FlatRecord<EngineHistory> & {
     _id: Types.ObjectId;
-}, never>>;
+}>;

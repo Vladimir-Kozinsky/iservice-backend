@@ -51,9 +51,9 @@ export declare class AuthService {
     private saveToken;
     private validateUser;
     private sendActivationMail;
-    activateUser(activationLink: string): Promise<import("mongoose").Document<unknown, {}, User> & Omit<User & Required<{
+    activateUser(activationLink: string): Promise<import("mongoose").Document<unknown, {}, User> & User & Required<{
         _id: Types.ObjectId;
-    }>, never>>;
+    }>>;
     private validateAccessToken;
     private validateRefreshToken;
     private findToken;
@@ -61,7 +61,7 @@ export declare class AuthService {
         accessToken: string;
         refreshToken: string;
     }>;
-    getUsers(): Promise<(import("mongoose").Document<unknown, {}, User> & Omit<User & Required<{
+    getUsers(): Promise<(import("mongoose").Document<unknown, {}, User> & User & Required<{
         _id: Types.ObjectId;
-    }>, never>)[]>;
+    }>)[]>;
 }

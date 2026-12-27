@@ -17,8 +17,8 @@ export declare class Apu {
     csnAtLastOverhaul: string;
     limits: [Limit];
 }
-export declare const ApuSchema: mongoose.Schema<Apu, mongoose.Model<Apu, any, any, any, mongoose.Document<unknown, any, Apu> & Omit<Apu & Required<{
+export declare const ApuSchema: mongoose.Schema<Apu, mongoose.Model<Apu, any, any, any, mongoose.Document<unknown, any, Apu> & Apu & Required<{
     _id: Types.ObjectId;
-}>, never>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Apu, mongoose.Document<unknown, {}, mongoose.FlatRecord<Apu>> & Omit<mongoose.FlatRecord<Apu> & Required<{
+}>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Apu, mongoose.Document<unknown, {}, mongoose.FlatRecord<Apu>> & mongoose.FlatRecord<Apu> & Required<{
     _id: Types.ObjectId;
-}>, never>>;
+}>>;

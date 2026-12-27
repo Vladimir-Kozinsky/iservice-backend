@@ -11,6 +11,7 @@ export declare class CreateLegDto {
         }
     ];
     readonly apu: string;
+    readonly logNumber: string;
     readonly depDate: string;
     readonly flightNumber: string;
     readonly from: string;

@@ -107,5 +107,5 @@ export const EcmSchema = SchemaFactory.createForClass(Ecm);
 
 
 EcmSchema.method('reculcFhFc', function () {
-    console.log(this.ecm)
+    // console.log(this.ecm)
 })

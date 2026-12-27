@@ -1,3 +1,4 @@
+/// <reference types="multer" />
 /// <reference types="mongoose/types/aggregate" />
 /// <reference types="mongoose/types/callback" />
 /// <reference types="mongoose/types/collection" />
@@ -40,8 +41,70 @@ export declare class LegController {
         aircraft: string;
     }): Promise<Leg[]>;
     getPrintLegs(getPrintLegsDto: GetPrintLegsDto): Promise<Leg[]>;
-    createLeg(createLegDto: CreateLegDto): Promise<import("mongoose").Document<unknown, {}, import("../schemas/aircraft/aircraft.schema").Aircraft> & Omit<import("../schemas/aircraft/aircraft.schema").Aircraft & Required<{
+    createLeg(createLegDto: CreateLegDto): Promise<import("mongoose").Document<unknown, {}, import("../schemas/aircraft/aircraft.schema").Aircraft> & import("../schemas/aircraft/aircraft.schema").Aircraft & Required<{
         _id: Types.ObjectId;
-    }>, never>>;
+    }>>;
     deleteLeg(deleteLegDto: Leg): Promise<Types.ObjectId>;
+    recognize(file: Express.Multer.File): Promise<{
+        type: {
+            value: any;
+            confidence: any;
+        };
+        regNumber: {
+            value: any;
+            confidence: any;
+        };
+        logNumber: {
+            value: any;
+            confidence: any;
+        };
+        depDate: {
+            value: any;
+            confidence: any;
+        };
+        flightNumber: {
+            value: any;
+            confidence: any;
+        };
+        from: {
+            value: any;
+            confidence: any;
+        };
+        to: {
+            value: any;
+            confidence: any;
+        };
+        blockOff: {
+            value: string;
+            rawValue: any;
+            requiresReview: boolean;
+            confidence: any;
+        };
+        takeOff: {
+            value: string;
+            rawValue: any;
+            requiresReview: boolean;
+            confidence: any;
+        };
+        landing: {
+            value: string;
+            rawValue: any;
+            requiresReview: boolean;
+            confidence: any;
+        };
+        blockOn: {
+            value: string;
+            rawValue: any;
+            requiresReview: boolean;
+            confidence: any;
+        };
+        oilLeft: {
+            value: any;
+            confidence: any;
+        };
+        oilRight: {
+            value: any;
+            confidence: any;
+        };
+    }>;
 }
