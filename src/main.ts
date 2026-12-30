@@ -10,8 +10,12 @@ async function bootstrap() {
 
   app.enableCors({
     allowedHeaders: ['origin', 'x-requested-with', 'content-type', 'accept', 'authorization', 'Access-Control-Allow-Origin', '*'],
-    origin: 'https://vladimir-kozinsky.github.io',
-    //origin: 'http://localhost:3000',
+    origin: [
+      'http://localhost:3000',
+      'https://vladimir-kozinsky.github.io',
+    ],
+    // origin: 'https://vladimir-kozinsky.github.io',
+    // origin: 'http://localhost:3000',
     //origin: true,
     credentials: true,
     //preflightContinue: false,
