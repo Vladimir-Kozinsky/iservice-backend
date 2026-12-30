@@ -85,27 +85,12 @@ export class LegService {
     }
 
     async getLastTenLegs(aircraftMsn: string) {
-
-        const aircraft = await this.aircraftModel
-            .findOne({ msn: aircraftMsn })
-            .populate({
-                path: 'legs',
-                options: {
-                    sort: { logNumber: -1 },
-                    limit: 20
-                }
-            });
-
-        // const aircraft = await this.aircraftModel.findOne({ msn: aircraftMsn });
+        const aircraft = await this.aircraftModel.findOne({ msn: aircraftMsn });
         if (!aircraft) throw new HttpException('Aircraft not found', HttpStatus.BAD_REQUEST);
-        // const legs = aircraft.legs;
-        // if (!legs.length) throw new HttpException('Aircraft legs not found', HttpStatus.BAD_REQUEST);
-        // const sortedLegs = this.sortLegs(legs);
-
-
-        return aircraft.legs;
-        //sortedLegs.splice(0, 10);
-
+        const legs = aircraft.legs;
+        if (!legs.length) throw new HttpException('Aircraft legs not found', HttpStatus.BAD_REQUEST);
+        const sortedLegs = this.sortLastLegs(legs);
+        return sortedLegs.splice(0, 20);
     }
 
     async getPrintLegs(getPrintLegsDto: GetPrintLegsDto) {
@@ -267,6 +252,15 @@ export class LegService {
             return 0;
         })
     }
+
+    private sortLastLegs(legs: Leg[]) {
+    return [...legs].sort((a, b) => {
+        const aDate = new Date(`${a.depDate}T${a.takeOff}`).getTime();
+        const bDate = new Date(`${b.depDate}T${b.takeOff}`).getTime();
+
+        return bDate - aDate;
+    });
+}
 
 
     private reculcFhFc(aircraft: Aircraft | Engine | Gear) {
