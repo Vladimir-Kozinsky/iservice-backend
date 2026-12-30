@@ -86,21 +86,24 @@ export class LegService {
 
     async getLastTenLegs(aircraftMsn: string) {
 
-        const legs = await this.legModel
-            .find({ msn: aircraftMsn })
-            .sort({ logNumber: -1 })
-            .limit(20);
-
-        if (!legs.length) throw new HttpException('Aircraft legs not found', HttpStatus.BAD_REQUEST);
+        const aircraft = await this.aircraftModel
+            .findOne({ msn: aircraftMsn })
+            .populate({
+                path: 'legs',
+                options: {
+                    sort: { logNumber: -1 },
+                    limit: 20
+                }
+            });
 
         // const aircraft = await this.aircraftModel.findOne({ msn: aircraftMsn });
-        // if (!aircraft) throw new HttpException('Aircraft not found', HttpStatus.BAD_REQUEST);
+        if (!aircraft) throw new HttpException('Aircraft not found', HttpStatus.BAD_REQUEST);
         // const legs = aircraft.legs;
         // if (!legs.length) throw new HttpException('Aircraft legs not found', HttpStatus.BAD_REQUEST);
         // const sortedLegs = this.sortLegs(legs);
 
 
-        return legs;
+        return aircraft.legs;
         //sortedLegs.splice(0, 10);
 
     }
